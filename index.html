@@ -2,554 +2,204 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#FFFFFF">
-<title>Ayesha Ramzan — AI Engineer &amp; Full-Stack Developer</title>
-<meta name="description" content="Ayesha Ramzan builds AI chatbots, voice assistants, WhatsApp automations and clean web apps with Python and JavaScript.">
-<meta property="og:title" content="Ayesha Ramzan — AI & Full-Stack Developer">
-<meta property="og:description" content="AI chatbots, WhatsApp automation, voice assistants and web apps.">
-<meta property="og:image" content="https://ayesha-ramzan.github.io/portfolio/assets/avatar.png">
-<meta property="og:url" content="https://ayesha-ramzan.github.io/portfolio/">
+<meta name="theme-color" content="#ffffff">
+<title>Ayesha Ramzan · AI Engineer & Full-Stack Developer</title>
+<meta name="description" content="Ayesha Ramzan builds AI agents, WhatsApp automations, voice assistants and full-stack web apps with Python, FastAPI and Next.js.">
+<meta property="og:title" content="Ayesha Ramzan · AI Engineer & Full-Stack Developer">
+<meta property="og:description" content="Ayesha Ramzan builds AI agents, WhatsApp automations, voice assistants and full-stack web apps with Python, FastAPI and Next.js.">
+<meta property="og:image" content="https://ayesha-ramzan.vercel.app/assets/avatar.png">
+<meta property="og:url" content="https://ayesha-ramzan.vercel.app/">
 <meta name="twitter:card" content="summary">
-<link rel="canonical" href="https://ayesha-ramzan.github.io/portfolio/">
+<link rel="canonical" href="https://ayesha-ramzan.vercel.app/">
 <link rel="icon" href="assets/avatar.png">
-<link rel="preload" as="image" href="assets/avatar.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@500&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=33">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css?v=40">
+<script src="site.js?v=40" defer></script>
 </head>
-<body class="loading">
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="l-logo"><b>Ayesha<i>.</i></b><small>AI Engineer &amp; Full-Stack Developer</small></div>
-  <div class="l-stage">
-    <div class="l-bubble"><span></span><span></span><span></span></div>
-    <div class="l-face"><img src="assets/avatar.webp" alt="" width="460" height="460"></div>
-    <div class="l-lap"><div class="l-lid"><b>a.</b></div><div class="l-base"></div></div>
-    <div class="l-code"><i></i><i></i><i></i></div>
-  </div>
-  <div class="l-count"><span id="lCount">1</span><sup>%</sup></div>
-  <div class="l-bar" id="lBar"></div>
-</div>
-<script>
-(function(){
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* intro loader: starts immediately, before the rest of the page is ready */
-  const loader = document.getElementById('loader');
-  window.__loaderDone = new Promise(done => {
-    const finish = () => { loader.classList.add('out'); document.body.classList.remove('loading'); setTimeout(() => loader.remove(), 1000); setTimeout(done, 350); };
-    let seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch {}
-    if (reduce || seen) { finish(); return; }
-    const cEl = document.getElementById('lCount'), bEl = document.getElementById('lBar');
-    const T = 3000, t0 = performance.now();
-    (function tick(now){
-      const p = Math.min(1, (now - t0) / T), e = p < 1 ? 1 - Math.pow(1 - p, 2) : 1, n = Math.max(1, Math.round(e * 100));
-      if (now - (tick.last || 0) > 60 || p === 1) { tick.last = now; cEl.textContent = n; } bEl.style.transform = 'scaleX(' + e + ')';
-      p < 1 ? requestAnimationFrame(tick) : setTimeout(finish, 250);
-    })(t0);
-  });
-
-})();
-</script>
-<svg class="arrow" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 3 L23 13.6 L13.4 15.4 L8.6 23.4 Z" fill="#fff" stroke="#3A302D" stroke-width="2.4" stroke-linejoin="round"/></svg>
-
-<!-- icons -->
-<svg class="sprite" width="0" height="0" aria-hidden="true">
-  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
-  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v6.43h-4v-5.7c0-1.36-.03-3.11-1.9-3.11-1.9 0-2.19 1.48-2.19 3v5.81h-4v-12Z"/></symbol>
-  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2.5h10A4.5 4.5 0 0 1 21.5 7v10a4.5 4.5 0 0 1-4.5 4.5H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5Z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.75 2.5h3.07l-6.71 7.67L22 21.5h-6.18l-4.84-6.33-5.54 6.33H2.37l7.18-8.2L2 2.5h6.34l4.37 5.78 5.04-5.78Zm-1.08 17.15h1.7L7.4 4.25H5.57l11.1 15.4Z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3.5 5.5h17v13h-17z M3.5 6l8.5 7 8.5-7"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></symbol>
-  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21.5v-8h2.7l.4-3.1h-3.1V8.4c0-.9.25-1.5 1.54-1.5h1.65V4.12A22 22 0 0 0 14.3 4c-2.38 0-4 1.45-4 4.12v2.28H7.6v3.1h2.7v8h3.2Z"/></symbol>
-</svg>
-
-<!-- NAV -->
+<body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
-  <div class="nav-in">
-    <a href="index.html" class="brand" aria-label="Ayesha Ramzan — home">
-      <img src="assets/avatar.webp" alt="" width="40" height="40">
-      <div><b>Ayesha Ramzan</b><small>AI Engineer</small></div>
-    </a>
-    <nav class="dock" aria-label="Main">
-      <a href="index.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
-      <a href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>About</span></a>
-      <a href="work.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Work</span></a>
-      <a href="services.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Services</span></a>
-      <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span>Contact</span></a>
-    </nav>
-    <div class="nav-cta"><a href="contact.html" class="btn btn-dark">Let's talk <span class="arr">→</span></a></div>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/avatar.webp" alt="" width="40" height="40"><span><b>Ayesha Ramzan</b><small>AI Engineer &amp; Full-Stack Dev</small></span></a>
+    <nav class="dock" aria-label="Main"><a href="index.html" data-tip="Home" aria-current="page" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="about.html" data-tip="About" aria-label="About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>About</span></a><a href="services.html" data-tip="Services" aria-label="Services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Services</span></a><a href="work.html" data-tip="Work" aria-label="Work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Work</span></a><a href="contact.html" data-tip="Contact" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span>Contact</span></a></nav>
+    <a class="btn volt talk" href="contact.html">Let's talk<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
   </div>
 </header>
-
-<main id="top">
-<!-- HERO -->
+<main id="main">
 <section class="hero">
-  <div class="hero-bg"><div class="hero-grid-lines"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-  <span class="side-meta right" aria-hidden="true">Scroll down ↓</span>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="avail h-in"><span class="dot"></span>Open to projects &amp; collaborations</span>
-      <h1>
-        <span class="line"><span>I build smart</span></span>
-        <span class="line"><span><span class="rot" aria-hidden="true"><b>AI agents.</b><b>chatbots.</b><b>web apps.</b><b>automations.</b></span><span class="sr-only">AI agents, chatbots, web apps and automations.</span></span></span>
-      </h1>
-      <div class="hero-name h-in"><i></i>Ayesha Ramzan — AI Engineer &amp; Full-Stack Developer</div>
-      <p class="lead h-in">I design AI agents, chatbots and full-stack web apps that understand people and get real work done — taken from first idea all the way to production.</p>
-      <div class="hero-cta h-in">
-        <a href="work.html" class="btn btn-dark">See my work <span class="arr">→</span></a>
-        <a href="about.html" class="btn btn-line">More about me <span class="arr">→</span></a>
-        <a href="contact.html" class="btn btn-red">Start a project <span class="arr">↗</span></a>
-      </div>
-      <div class="stats stats-card h-in">
-        <div class="stat"><b data-count="15">15</b><span>Public repos</span></div>
-        <div class="stat"><b data-count="7">7</b><span>Live web apps</span></div>
-        <div class="stat"><b data-count="6" data-suffix="+">6+</b><span>AI &amp; bot builds</span></div>
-      </div>
-      <div class="hero-stack h-in"><span class="hs-label">Daily stack</span><ul><li>Python</li><li>FastAPI</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>LLMs</li></ul></div>
-    </div>
-
-    <div class="stage" id="stage">
-      <div class="glow" aria-hidden="true"></div>
-      <div class="orbit o1" aria-hidden="true"><i></i></div>
-      <div class="orbit o2" aria-hidden="true"><i></i><i></i></div>
-            <div class="face" id="face">
-        <img src="assets/avatar.webp" alt="Illustrated portrait of Ayesha Ramzan" width="460" height="460" fetchpriority="high">
-              </div>
-      <div class="tag3d t1" data-depth="16"><span class="t3-dot"></span>Agentic AI</div>
-      <div class="tag3d t2" data-depth="-20"><span class="t3-dot"></span>LLM Apps</div>
-      <div class="laptop" id="laptop">
-        <svg viewBox="0 0 400 210" aria-hidden="true">
-          <defs>
-            <linearGradient id="lidG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#EBEBED"/><stop offset="1" stop-color="#CFCFD3"/></linearGradient>
-            <linearGradient id="baseG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9C9CD"/><stop offset="1" stop-color="#9C9CA3"/></linearGradient>
-          </defs>
-          <rect x="22" y="6" width="356" height="188" rx="16" fill="url(#lidG)" stroke="#D4D4D8"/>
-          <rect x="22" y="6" width="356" height="188" rx="16" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" transform="translate(1.5 1.5) scale(.993)"/>
-          <circle cx="200" cy="96" r="24" fill="#fff" opacity=".85"/>
-          <text x="200" y="104" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="900" font-size="24" fill="#3A302D">a.</text>
-          <g transform="rotate(-8 92 52)"><rect x="56" y="38" width="74" height="28" rx="14" fill="#3A302D"/><text x="93" y="57" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="800" font-size="13" fill="#fff">&lt;/&gt; code</text></g>
-          <g transform="rotate(7 314 150)"><circle cx="314" cy="150" r="20" fill="#7A5C48"/><text x="314" y="155" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="800" font-size="13" fill="#fff">AI</text></g>
-          <rect x="300" y="36" width="48" height="20" rx="10" fill="#3A302D"/><text x="324" y="50" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="800" font-size="10" fill="#FAFAFA">PY ✦ JS</text>
-          <path d="M0 194h400v6a10 10 0 0 1-10 10H10A10 10 0 0 1 0 200v-6Z" fill="url(#baseG)"/>
-          <rect x="170" y="194" width="60" height="5" rx="2.5" fill="#9C9CA3"/>
-        </svg>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-cue"><span class="mouse"></span>Scroll</div>
-</section>
-
-<div class="marquee" aria-hidden="true"><div class="mq-track">
-  <span>Agentic AI</span><em>✦</em><span>AI Engineering</span><em>✦</em><span>Full-Stack</span><em>✦</em><span>Frontend</span><em>✦</em><span>Python Backend</span><em>✦</em><span>LLM Apps</span><em>✦</em>
-  <span>Agentic AI</span><em>✦</em><span>AI Engineering</span><em>✦</em><span>Full-Stack</span><em>✦</em><span>Frontend</span><em>✦</em><span>Python Backend</span><em>✦</em><span>LLM Apps</span><em>✦</em>
-</div></div>
-<div class="marquee alt" aria-hidden="true"><div class="mq-track">
-  <span>Ideas → Shipped</span><em>✦</em><span>Clean UI</span><em>✦</em><span>Real users</span><em>✦</em><span>Built in Pakistan</span><em>✦</em><span>Always learning</span><em>✦</em>
-  <span>Ideas → Shipped</span><em>✦</em><span>Clean UI</span><em>✦</em><span>Real users</span><em>✦</em><span>Built in Pakistan</span><em>✦</em><span>Always learning</span><em>✦</em>
-</div></div>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="wrap ab2">
-    <div class="ab2-copy">
-      <span class="eyebrow">About me</span>
-      <h2 class="reveal-text" id="revealText">I build AI that <span class="it">talks,</span> thinks and gets work done.</h2>
-      <p class="ab2-lead">I'm an <strong>AI Engineer &amp; Full-Stack Developer</strong>. I turn ideas into agents, chatbots and web apps — and ship them to real users.</p>
-      <ul class="ab2-points">
-        <li><i>01</i><div><b>Agentic AI</b><span>Assistants that plan, call tools and finish tasks on their own.</span></div></li>
-        <li><i>02</i><div><b>Full-stack products</b><span>React &amp; Next.js on the front, Python &amp; FastAPI behind it.</span></div></li>
-        <li><i>03</i><div><b>Shipped, not demos</b><span>Tested, deployed and handed over with clean code.</span></div></li>
-      </ul>
-      <a href="about.html" class="pill-btn">More about me <i>↗</i></a>
-    </div>
-    <aside class="ab2-card">
-      <div class="ab2-top">
-        <img src="assets/avatar.webp" alt="" width="72" height="72" loading="lazy">
-        <div><b>Ayesha Ramzan</b><span>AI Engineer · Full-Stack</span></div>
-        <em><span class="dot"></span>Available</em>
-      </div>
-      <div class="ab2-facts">
-        <div><b>15+</b><span>Repositories</span></div>
-        <div><b>7</b><span>Live apps</span></div>
-        <div><b>14</b><span>Projects</span></div>
-      </div>
-      <dl class="ab2-list">
-        <div><dt>Based in</dt><dd>Pakistan · Remote</dd></div>
-        <div><dt>Focus</dt><dd>Agentic AI &amp; LLM apps</dd></div>
-        <div><dt>Currently</dt><dd>Building GTOS at Gobind Trades</dd></div>
-      </dl>
-      <div class="ab2-tags"><span>Python</span><span>FastAPI</span><span>React</span><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span></div>
-    </aside>
-  </div>
-</section>
-
-<!-- WORKS -->
-<section class="works" id="work">
-  <div class="works-bg" aria-hidden="true">
-    <div class="wb-row r1"><div class="in"><span data-t="Works"></span><span data-t="Works"></span><span data-t="Works"></span><span data-t="Works"></span><span data-t="Works"></span><span data-t="Works"></span><span data-t="Works"></span><span data-t="Works"></span></div></div>
-    <div class="wb-row r2"><div class="in"><span data-t="Works"></span><span data-t="Works"></span><span data-t="Works"></span><span data-t="Works"></span><span data-t="Works"></span><span data-t="Works"></span><span data-t="Works"></span><span data-t="Works"></span></div></div>
-  </div>
   <div class="wrap">
-    <div class="works-head">
-      <div><span class="eyebrow">Featured work · 2026</span><h2>Things I've <span class="it">built.</span></h2></div>
-      <p>Bots, assistants and web apps — each one built end-to-end, from idea to a working product.</p>
+    <div class="hero-grid">
+      <div class="hero-left">
+        <p class="hi">Hey, I'm <b>Ayesha</b>, an</p>
+        <h1 class="display h-xl"><span class="role-rot"><span class="on">AI<br>Engineer</span><span>Agent<br>Builder</span><span>Full-Stack<br>Developer</span></span></h1>
+        <div class="stack-row">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 0-4 1.8-4 1.8V7h4v1H6s-3-.3-3 4 2.6 4 2.6 4H7v-2.2S7 11 9.6 11h4.6S16.6 11 16.6 8.7V5S17 3 12 3z"/><path d="M12 21c4 0 4-1.8 4-1.8V17h-4v-1h6s3 .3 3-4-2.6-4-2.6-4H17v2.2S17 13 14.4 13H9.8S7.4 13 7.4 15.3V19s-.4 2 4.6 2z"/></svg><b>Python</b><small>Backend</small></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/><circle cx="18" cy="16" r="3"/></svg><b>FastAPI</b><small>APIs</small></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg><b>Next.js</b><small>Frontend</small></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M2 13v3M22 13v3"/></svg><b>LLM Agents</b><small>AI</small></div>
+        </div>
+      </div>
+      <div class="hero-center">
+        <img src="assets/avatar.png" alt="Illustrated portrait of Ayesha Ramzan" width="460" height="460" fetchpriority="high">
+        <span class="float-chip a"><i></i>Agentic AI</span>
+        <span class="float-chip b"><i></i>WhatsApp bots</span>
+      </div>
+      <div class="hero-right">
+        <h2>Smart agents.<br>Clean apps.<br>Real users.</h2>
+        <p>I build AI agents, WhatsApp automations and web apps that are fast, tested and genuinely useful.</p>
+        <div class="ctas"><a class="btn volt" href="contact.html">Start a project<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="btn " href="work.html">View work<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+      </div>
     </div>
-    <div class="works-list">
-      <article class="pcard" data-view>
-        <div class="top"><span class="num">01</span><div class="tags"><span>Company project</span><span>Next.js</span></div></div>
-        <div class="media"><img src="assets/gtos.webp" alt="GTOS employee app welcome screen on desktop and mobile" loading="lazy"></div>
-        <div class="desc"><h3>GTOS — Gobind Trades Operations System</h3>Workforce platform for a construction company. I built Employee PWA features: GPS-geofenced clock-in, building/floor/task selection, a tasks workspace and Review &amp; Clock Out — bilingual in English and Punjabi, backed by end-to-end tests.</div>
-        <div class="links"><a class="pill live" href="https://gtos-employee.srv1763060.hstgr.cloud/welcome" target="_blank" rel="noopener">Live ↗</a><span class="pill static">Next.js · Fastify · PostgreSQL · Redis</span></div>
-      </article>
-      <article class="pcard" data-view>
-        <div class="top"><span class="num">02</span><div class="tags"><span>Python</span><span>WhatsApp</span></div></div>
-        <div class="media"><img src="assets/wa-order.webp" alt="WhatsApp restaurant ordering bot shown on several phones" loading="lazy"></div>
-        <div class="desc"><h3>Restaurant Orders Through WhatsApp</h3>Customers browse the menu, order and pick Cash on Delivery or JazzCash — entirely over WhatsApp.</div>
-        <div class="links"><a class="pill" href="https://github.com/Ayesha-Ramzan/Restaurant-WA-Order-Bot" target="_blank" rel="noopener">Code ↗</a></div>
-      </article>
-      <article class="pcard" data-view>
-        <div class="top"><span class="num">03</span><div class="tags"><span>HTML/JS</span><span>Chart.js</span></div></div>
-        <div class="media"><img src="assets/habit-summary.webp" alt="Habit Tracker dashboard on a desktop monitor" loading="lazy"></div>
-        <div class="desc"><h3>Habit Tracker</h3>Monthly check-off grid, streaks, time ranges and analytics charts — no sign-up, data stays in the browser.</div>
-        <div class="links"><a class="pill live" href="https://myproject-habit-tracker.vercel.app" target="_blank" rel="noopener">Live ↗</a><a class="pill" href="https://github.com/Ayesha-Ramzan/Habit-Tracker" target="_blank" rel="noopener">Code ↗</a></div>
-      </article>
+    <div class="hero-feats">
+      <div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M2 13v3M22 13v3"/></svg></span><span><b>Agentic AI</b><small>Tools, memory &amp; planning</small></span></div>
+      <div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span><span><b>Full-Stack</b><small>From idea to production</small></span></div>
+      <div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Tested Code</b><small>pytest &amp; Playwright</small></span></div>
     </div>
-    <div class="all-work"><a href="work.html" class="pill-btn">View all projects <i>↗</i></a></div>
+  </div>
+</section>
+<div class="marquee" aria-label="Tech stack"><div class="track"><span>Python</span><span>FastAPI</span><span>Flask</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>Fastify</span><span>PostgreSQL</span><span>Redis</span><span>SQLAlchemy</span><span>Docker</span><span>Claude</span><span>OpenAI</span><span>Gemini</span><span>WhatsApp Baileys</span><span>Playwright</span><span>pytest</span><span>Vercel</span><span aria-hidden="true">Python</span><span aria-hidden="true">FastAPI</span><span aria-hidden="true">Flask</span><span aria-hidden="true">Next.js</span><span aria-hidden="true">React</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Fastify</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">Redis</span><span aria-hidden="true">SQLAlchemy</span><span aria-hidden="true">Docker</span><span aria-hidden="true">Claude</span><span aria-hidden="true">OpenAI</span><span aria-hidden="true">Gemini</span><span aria-hidden="true">WhatsApp Baileys</span><span aria-hidden="true">Playwright</span><span aria-hidden="true">pytest</span><span aria-hidden="true">Vercel</span></div></div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="who">
+      <div class="rv">
+        <p class="eyebrow">Who I am</p>
+        <h2 class="display h-lg">Agents that work.<br>Apps that ship.</h2>
+        <p>I'm an AI engineer and full-stack developer from Lahore. I build assistants that understand a request, call the right tools and finish the job, and I put them inside clean web apps that real people use. Every project starts with a real problem, not a tech stack.</p>
+        <div class="ctas"><a class="btn volt" href="about.html">More about me<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="btn " href="https://github.com/Ayesha-Ramzan" target="_blank" rel="noopener">GitHub<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+      </div>
+      <div class="pcard rv">
+        <span class="mono-bg" aria-hidden="true">AR</span>
+        <img src="assets/avatar.webp" alt="" width="460" height="460" loading="lazy">
+        <div class="tag"><span><b>Ayesha Ramzan</b><small>AI &amp; Full-Stack</small></span><span class="avail">Available</span></div>
+      </div>
+    </div>
+    <div class="approach rv" style="margin-top:110px">
+      <span class="label">( My approach )</span>
+      <p>I build AI agents and web apps that solve a <em>real problem</em> first, then I test them, ship them and keep them running like they're my own product.</p>
+    </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="services" id="services" aria-labelledby="svcTitle">
-  <h2 id="svcTitle" class="sr-only">Services</h2>
-  <div class="svc-marquee" aria-hidden="true"><div class="t">
-    <span class="f">Services</span><b>—</b><span>Services</span><b>—</b><span class="f">Services</span><b>—</b><span>Services</span><b>—</b>
-    <span class="f">Services</span><b>—</b><span>Services</span><b>—</b><span class="f">Services</span><b>—</b><span>Services</span><b>—</b>
-  </div></div>
-  <div class="wrap svc-list">
-    <div class="svc"><span class="n">01</span><div><h3>Agentic AI</h3><ul><li>AI agents</li><li>Tool &amp; API calling</li><li>Multi-step workflows</li></ul></div><div class="thumb"><img src="assets/axon.webp" alt="" loading="lazy"></div></div>
-    <div class="svc"><span class="n">02</span><div><h3>AI Engineering</h3><ul><li>LLM chatbots</li><li>Voice assistants</li><li>AI automation</li></ul></div><div class="thumb"><img src="assets/wa-order.webp" alt="" loading="lazy"></div></div>
-    <div class="svc"><span class="n">03</span><div><h3>Full-Stack Development</h3><ul><li>End-to-end web apps</li><li>APIs &amp; databases</li><li>Deployment</li></ul></div><div class="thumb"><img src="assets/gtos.webp" alt="" loading="lazy"></div></div>
-    <div class="svc"><span class="n">04</span><div><h3>Frontend Development</h3><ul><li>React &amp; Next.js</li><li>Responsive UI</li><li>Landing pages &amp; dashboards</li></ul></div><div class="thumb"><img src="assets/habit-summary.webp" alt="" loading="lazy"></div></div>
-    <div class="svc"><span class="n">05</span><div><h3>Backend with Python</h3><ul><li>Flask &amp; FastAPI</li><li>REST APIs</li><li>Scripts &amp; data pipelines</li></ul></div><div class="thumb"><img src="assets/terminal-beats.webp" alt="" loading="lazy"></div></div>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><p class="eyebrow">Selected work</p><h2 class="display h-lg">Products that do real work</h2></div>
+      <div class="side rv"><p>From a construction workforce app to WhatsApp ordering, built end to end and shipped to real users.</p><a class="btn volt" href="work.html">See all work<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+    </div>
+    <div class="cards3">
+      <a class="pj c-volt rv" href="https://gtos-employee.srv1763060.hstgr.cloud/welcome" target="_blank" rel="noopener"><div class="frame"><div><img src="assets/gtos.webp" alt="GTOS employee app screens" width="1400" height="875" loading="lazy"></div></div><div class="meta"><span><span class="cat">Construction · Company project</span><h3>Gobind Trades Employee App</h3><p>GPS clock-in, tasks and review flow for site crews, in English and Punjabi.</p></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <a class="pj c-aqua rv" href="https://github.com/Ayesha-Ramzan/Restaurant-WA-Order-Bot" target="_blank" rel="noopener"><div class="frame"><div><img src="assets/wa-order.webp" alt="WhatsApp order bot conversation" width="1400" height="731" loading="lazy"></div></div><div class="meta"><span><span class="cat">AI agent · WhatsApp</span><h3>Restaurant Order Bot</h3><p>Menu, orders, COD or JazzCash payments and tracking, all inside WhatsApp.</p></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <a class="pj c-iris rv" href="https://mehfil-restaurant-lahore.vercel.app" target="_blank" rel="noopener"><div class="frame"><div><img src="assets/mehfil.webp" alt="Mehfil restaurant website" width="1400" height="731" loading="lazy"></div></div><div class="meta"><span><span class="cat">Restaurant website</span><h3>Mehfil, Lahore</h3><p>An editorial site for slow-fired Lahori cooking, built with React and TanStack Start.</p></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+    </div>
   </div>
-  <div class="all-work on-dark"><a href="services.html" class="pill-btn">View all services <i>↗</i></a></div>
 </section>
 
-<!-- PROMISES -->
-<section class="promise">
-  <div class="wrap pr-grid">
-    <div class="pr-head">
-      <span class="eyebrow">Working with me</span>
-      <h2 class="reveal-text">Clear process.<br>Honest updates.<br><span class="it">No surprises.</span></h2>
-      <p>Whether it's a small automation or a full product, this is what you get every time.</p>
-      <a href="contact.html" class="pill-btn red">Start a project <i>↗</i></a>
+<section class="sec tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><p class="eyebrow">Services</p><h2 class="display h-lg">What I can<br>help you with</h2></div>
+      <div class="side rv"><p>From AI agents to full-stack web apps. Pick one piece or hand me the whole thing, end to end.</p></div>
     </div>
-    <ol class="pr-list">
-      <li><span class="pr-n">01</span><div><h3>You see progress every week</h3><p>A live preview link from the first week, so you can click through the real thing instead of waiting for a big reveal.</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></li>
-      <li><span class="pr-n">02</span><div><h3>The simplest thing that works</h3><p>I pick tools for your goal and budget — not to show off. If a smaller solution does the job, you'll hear it from me first.</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></li>
-      <li><span class="pr-n">03</span><div><h3>Tested before it reaches you</h3><p>Features are checked on desktop and mobile, with automated tests where it matters, so launches are calm.</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></li>
-      <li><span class="pr-n">04</span><div><h3>It's yours when we're done</h3><p>Full source code, a short handover guide and deployment set up in your name. No lock-in, ever.</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></svg></li>
+    <div class="svc-grid"><article class="svc rv"><div class="top"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M2 13v3M22 13v3"/></svg></span><span class="num">01</span></div>
+<span class="k">Tools, memory, planning</span><h3>Agentic AI &amp; Workflows</h3><p>Agents that understand a request, decide the next step, call tools and finish the job on their own.</p><div class="chips"><span>Agents</span><span>Tool calling</span><span>Multi-step</span></div><a class="go" href="contact.html">Discuss a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="svc rv"><div class="top"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><span class="num">02</span></div>
+<span class="k">Conversations that help</span><h3>Chatbots &amp; LLM Integration</h3><p>Assistants and LLM features powered by Claude, OpenAI or Gemini, wired into the tools you already use.</p><div class="chips"><span>Claude</span><span>OpenAI</span><span>Gemini</span></div><a class="go" href="contact.html">Discuss a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="svc rv"><div class="top"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8.5 8.5 0 0 1 7.6 19L3 20.5 4.6 16A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2z"/></svg></span><span class="num">03</span></div>
+<span class="k">Orders while you sleep</span><h3>WhatsApp Automation</h3><p>Bots that take orders and payments, answer customers and reply in your own voice, on a real WhatsApp number.</p><div class="chips"><span>Baileys</span><span>Cloud API</span><span>JazzCash</span></div><a class="go" href="contact.html">Discuss a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="svc rv"><div class="top"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span><span class="num">04</span></div>
+<span class="k">Idea to production</span><h3>Full-Stack Web Apps</h3><p>Production web apps with Next.js, React and TypeScript on the front and a tested API behind them.</p><div class="chips"><span>Next.js</span><span>React</span><span>TypeScript</span></div><a class="go" href="contact.html">Discuss a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="svc rv"><div class="top"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="num">05</span></div>
+<span class="k">Foundations that scale</span><h3>Python Backends &amp; APIs</h3><p>FastAPI and Flask services with PostgreSQL, async SQLAlchemy, migrations, auth and real tests.</p><div class="chips"><span>FastAPI</span><span>PostgreSQL</span><span>pytest</span></div><a class="go" href="contact.html">Discuss a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="svc rv"><div class="top"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span class="num">06</span></div>
+<span class="k">Hands-free control</span><h3>Voice Assistants</h3><p>Wake-word assistants that listen, act on your system and talk back, with your data kept local.</p><div class="chips"><span>Wake word</span><span>TTS</span><span>Speech</span></div><a class="go" href="contact.html">Discuss a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article></div>
+  </div>
+</section>
+
+<section class="sec process">
+  <div class="wrap">
+    <div class="center-head rv"><p class="eyebrow">How I work</p><h2 class="display h-lg">Clear steps.<br>Products with purpose.</h2><p>A simple process that keeps scope clear, progress visible and quality high, from the first call to launch and beyond.</p></div>
+    <div class="steps"><div class="step c-coral rv"><div class="card"><div class="row1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="n">01</span></div><h3>Discover</h3><p>A short call about your goal, users, timeline and budget. You get the scope in writing.</p></div><div class="cap">01<b>Discover</b></div></div><div class="step c-volt rv"><div class="card"><div class="row1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="n">02</span></div><h3>Design &amp; Plan</h3><p>Flow, data and architecture are mapped out first, so there are no surprises later.</p></div><div class="cap">02<b>Design &amp; Plan</b></div></div><div class="step c-iris rv"><div class="card"><div class="row1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></svg></span><span class="n">03</span></div><h3>Build &amp; Preview</h3><p>Weekly progress with a live preview link you can click through and comment on.</p></div><div class="cap">03<b>Build &amp; Preview</b></div></div><div class="step c-aqua rv"><div class="card"><div class="row1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 4-8 9-9 2-.5 4-.5 6 0 .5 2 .5 4 0 6-1 5-5 8-9 9z"/><circle cx="15" cy="9" r="1.5"/></svg></span><span class="n">04</span></div><h3>Launch &amp; Hand over</h3><p>Tested, deployed and documented. You own the code and I stay around for fixes.</p></div><div class="cap">04<b>Launch &amp; Hand over</b></div></div></div>
+  </div>
+</section>
+
+<section class="sec tint">
+  <div class="wrap miles">
+    <div class="intro rv"><p class="eyebrow">Milestones</p><h2 class="display h-lg">Proud moments, shipped work</h2><p>A few highlights from what I've designed, built and put in front of real users this year.</p></div>
+    <ol class="tl rv">
+      <li><span class="y">Now</span><b>Developer at Gobind Trades</b><small>Employee app for GTOS</small></li>
+      <li><span class="y">Oct 2026</span><b>Launched this portfolio</b><small>100 accessibility score</small></li>
+      <li><span class="y">Sep 2026</span><b>Built JARVIS AI COO</b><small>Multi-tenant API, 66 tests</small></li>
+      <li><span class="y">Sep 2026</span><b>Shipped a WhatsApp order bot</b><small>COD and JazzCash payments</small></li>
+      <li><span class="y">May 2026</span><b>Built Axon</b><small>AI coding tutor, live on Vercel</small></li>
     </ol>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="faq">
-  <div class="wrap faq-grid">
-    <div class="faq-head">
-      <span class="eyebrow">FAQ</span>
-      <h2 class="reveal-text">Questions,<br><span class="it">answered.</span></h2>
-      <p>The things people usually ask before we start. Something else on your mind? Just ask — I reply within a day.</p>
-      <div class="faq-card">
-        <img src="assets/avatar.webp" alt="" width="44" height="44" loading="lazy">
-        <div><b>Still curious?</b><span>Send a quick note</span></div>
-        <a href="contact.html" class="faq-go" aria-label="Ask a question">↗</a>
-      </div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><p class="eyebrow">More work</p><h2 class="display h-lg">Agents, bots &amp; experiments</h2></div>
+      <div class="side rv"><p>Backends, assistants and tools I built to learn, to automate my own day, or because the idea wouldn't leave me alone.</p></div>
     </div>
-    <div class="faq-list">
-      <details class="faq-item" open>
-        <summary><span class="fq-n">01</span><span class="fq-q">What kind of projects do you take on?</span><span class="fq-ic" aria-hidden="true"></span></summary>
-        <div class="fq-a"><p>AI agents and chatbots, WhatsApp automation, full-stack web apps, Python APIs and landing pages. If your idea needs an assistant that talks to users or a product that runs in the browser, it's a good fit.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="fq-n">02</span><span class="fq-q">How long does a typical project take?</span><span class="fq-ic" aria-hidden="true"></span></summary>
-        <div class="fq-a"><p>A landing page is usually about a week. A chatbot or automation takes 1–3 weeks, and a full web app 3–8 weeks. You get a clear timeline before any work starts.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="fq-n">03</span><span class="fq-q">How do you price your work?</span><span class="fq-ic" aria-hidden="true"></span></summary>
-        <div class="fq-a"><p>After a short discovery call I send a fixed quote based on scope, split into milestones. You always know the cost up front — no hourly surprises.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="fq-n">04</span><span class="fq-q">Which AI models and tools do you use?</span><span class="fq-ic" aria-hidden="true"></span></summary>
-        <div class="fq-a"><p>Claude, Gemini, OpenAI and open-source models, chosen for quality and running cost. API keys and accounts stay in your name.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="fq-n">05</span><span class="fq-q">Can you work with my existing code or team?</span><span class="fq-ic" aria-hidden="true"></span></summary>
-        <div class="fq-a"><p>Yes. I'm used to Git-based workflows — small pull requests, code review and tests — and can slot into an existing repo without disrupting it.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="fq-n">06</span><span class="fq-q">Is my data kept safe?</span><span class="fq-ic" aria-hidden="true"></span></summary>
-        <div class="fq-a"><p>Secrets stay in environment variables, only the data a feature needs is stored, and access is locked down by default. Privacy is part of the design, not an afterthought.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="fq-n">07</span><span class="fq-q">What happens after launch?</span><span class="fq-ic" aria-hidden="true"></span></summary>
-        <div class="fq-a"><p>Bugs found right after launch are fixed as part of the project. After that, I'm available for updates, new features or ongoing support whenever you need it.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="fq-n">08</span><span class="fq-q">Do you work with international clients?</span><span class="fq-ic" aria-hidden="true"></span></summary>
-        <div class="fq-a"><p>Yes, fully remote. I'm based in Pakistan (UTC+5), which overlaps well with Europe and the Middle East, and I communicate in English or Urdu.</p></div>
-      </details>
+    <div class="list">
+      <a class="row rv" href="https://github.com/Ayesha-Ramzan/Jarvis-AI-COO" target="_blank" rel="noopener"><span><span class="cat t-iris">Backend API · Sep 2026</span><h3>JARVIS AI COO</h3><p>Multi-tenant FastAPI skill registry with tenant isolation at the database layer and 66 tests.</p></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <a class="row rv" href="https://github.com/Ayesha-Ramzan/J.A.R.V.I.S.-AI-Voice-Assistant" target="_blank" rel="noopener"><span><span class="cat t-coral">Voice assistant · Sep 2026</span><h3>J.A.R.V.I.S.</h3><p>A wake-word assistant that controls WhatsApp, mail, media, files and apps by voice.</p></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <a class="row rv" href="https://github.com/Ayesha-Ramzan/wa-auto-reply-bot" target="_blank" rel="noopener"><span><span class="cat t-aqua">AI agent · Aug 2026</span><h3>Replies Like Me</h3><p>A WhatsApp auto-reply bot that answers in my own voice, with per-chat memory.</p></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <a class="row rv" href="https://axon-by-jarvis-bot.vercel.app" target="_blank" rel="noopener"><span><span class="cat">AI tutor · May 2026</span><h3>Axon</h3><p>A friendly coding assistant for beginner Python and web students.</p></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <a class="row rv" href="https://vento-voice-studio-7ewx.vercel.app" target="_blank" rel="noopener"><span><span class="cat t-iris">Voice tool · Jul 2026</span><h3>Vento Voice Studio</h3><p>Text-to-speech with OCR scanning from the camera and a recording history.</p></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
     </div>
+    <div class="center"><a class="btn " href="work.html">Explore all projects<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-band">
-  <div class="wrap cta-in">
-    <span class="eyebrow">Have an idea? Let's talk</span>
-    <h2>Let's make your<br>next move <span class="it">matter.</span></h2>
-    <p>Tell me what you're building. I'll come back with a clear plan, a realistic timeline and an honest quote.</p>
-    <div class="cta-btns">
-      <a href="contact.html" class="pill-btn red">Start a project <i>↗</i></a>
-      <a href="mailto:ayeshazubram@gmail.com" class="pill-btn">ayeshazubram@gmail.com <i>↗</i></a>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><p class="eyebrow">Working together</p><h2 class="display h-lg">Built on trust,<br>shipped with care</h2></div>
+      <div class="side rv"><p>What you can expect from me on every project, from a one-day fix to a full product.</p></div>
     </div>
+    <div class="trust"><article class="tcard rv"><span class="q">“</span><span class="n">01</span><h3>Progress you can see</h3><p>Every week you get a short update and a preview link you can actually use. If something turns out harder than planned, you hear it early, with options.</p></article><article class="tcard rv"><span class="q">“</span><span class="n">02</span><h3>Right-sized solutions</h3><p>Technology is chosen to fit your goal, timeline and budget. When a lighter approach gets you there sooner, that's the one I suggest.</p></article><article class="tcard rv"><span class="q">“</span><span class="n">03</span><h3>Yours to keep</h3><p>Readable, tested code with a simple handover guide. Accounts, code and deployment stay in your name, so you're free to grow.</p></article></div>
   </div>
 </section>
 
+<section class="sec tint">
+  <div class="wrap faq">
+    <div class="intro rv"><p class="eyebrow">FAQ</p><h2 class="display h-md">Questions,<br>answered</h2><p>Can't find what you need? Ask me directly. I usually reply within a day.</p><a class="btn volt" href="contact.html">Ask a question<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+    <div class="qa rv"><details open><summary>What kind of projects do you take on?<i aria-hidden="true">+</i></summary><p>AI agents and chatbots, WhatsApp automation, voice assistants, full-stack web apps, landing pages and Python APIs. If it talks to an LLM, runs in a browser or lives on a server, I can probably help.</p></details><details><summary>Can you connect an AI agent to my existing tools?<i aria-hidden="true">+</i></summary><p>Yes. Agents can call your APIs, read and write your database, send email or WhatsApp messages, and hand off to a person when they should.</p></details><details><summary>Do you work with existing codebases and teams?<i aria-hidden="true">+</i></summary><p>Yes. At Gobind Trades I ship features into a shared Next.js and Fastify codebase with integration and end-to-end tests, so I'm used to fitting into how a team already works.</p></details><details><summary>How do you handle handover?<i aria-hidden="true">+</i></summary><p>You get the code in your own repository, a short guide for running and deploying it, and the accounts in your name. I stay available for fixes after launch.</p></details><details><summary>Do you work with clients outside Pakistan?<i aria-hidden="true">+</i></summary><p>Yes. I work remotely, write in English and keep updates asynchronous, so time zones are rarely a problem.</p></details></div>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2 class="display huge rv">Let's build<br>what's next.</h2>
+    <div class="side rv">
+      <p>Tell me what you're building. I'll come back within a day with a clear plan, a realistic timeline and an honest quote.</p>
+      <a class="btn volt" href="contact.html">Start a project<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <button class="mailcopy" type="button" data-copy="ayeshazubram@gmail.com">ayeshazubram@gmail.com <small>Copy</small></button>
+    </div>
+  </div>
+</section>
 </main>
-
-<footer class="footer">
-  <div class="wrap f-grid">
-    <div class="f-col f-brand">
-      <a href="#top" class="logo">Ayesha<b>.</b></a>
-      <p>AI Engineer &amp; Full-Stack Developer building agentic AI systems and clean, reliable web products.</p>
-      <div class="soc">
-        <a href="https://github.com/Ayesha-Ramzan" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a>
-        <a href="https://www.linkedin.com/in/ayesha-ramzan-9632a83ba/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
-        <a href="https://www.instagram.com/ayesh_ramzan786/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
-        <a href="https://x.com/ayesha5044" target="_blank" rel="noopener" aria-label="X"><svg><use href="#i-x"/></svg></a>
-        <a href="https://www.facebook.com/people/AI-Yesha/pfbid02BV1wSxFjYRrLskmFwbQNG73hpmm4xTvjHymtCZyyy8QNDsV7nrQ33XX33j785wvwl/" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="logo">Ayesha<i>.</i><sup>®</sup></div>
+        <p>AI Engineer &amp; Full-Stack Developer building AI agents, WhatsApp automations and web apps.</p>
+        <span class="avail">Available for new projects</span>
       </div>
+      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="work.html">Work</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="services.html">Agentic AI</a></li><li><a href="services.html">Chatbots &amp; LLM apps</a></li><li><a href="services.html">WhatsApp automation</a></li><li><a href="services.html">Full-stack web apps</a></li><li><a href="services.html">Python backends</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="https://github.com/Ayesha-Ramzan" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/ayesha-ramzan-ai/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://x.com/ayesha5044" target="_blank" rel="noopener">X / Twitter</a></li><li><a href="https://www.instagram.com/ayesh_ramzan786/" target="_blank" rel="noopener">Instagram</a></li><li><a href="mailto:ayeshazubram@gmail.com">Email</a></li></ul></div>
     </div>
-    <div class="f-col">
-      <h2 class="f-h">Quick links</h2>
-      <ul class="f-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="work.html#lab">Lab</a></li><li><a href="contact.html">Contact</a></li></ul>
-    </div>
-    <div class="f-col">
-      <h2 class="f-h">Services</h2>
-      <ul class="f-links"><li><a href="services.html">Agentic AI</a></li><li><a href="services.html">AI Engineering</a></li><li><a href="services.html">Full-Stack Development</a></li><li><a href="services.html">Frontend Development</a></li><li><a href="services.html">Backend with Python</a></li></ul>
-    </div>
-    <div class="f-col">
-      <h2 class="f-h">Contact</h2>
-      <ul class="f-contact">
-        <li><svg><use href="#i-mail"/></svg><a href="mailto:ayeshazubram@gmail.com">ayeshazubram@gmail.com</a></li>
-        <li><svg><use href="#i-pin"/></svg><span>Pakistan · working remotely</span></li>
-        <li><svg><use href="#i-clock"/></svg><span>Usually replies within a day</span></li>
-      </ul>
-    </div>
-    <div class="f-col f-news">
-      <h2 class="f-h">Let's connect</h2>
-      <p>Drop your email and I'll get back to you about your project.</p>
-      <form class="f-form" id="fForm"><input type="email" id="fEmail" placeholder="Enter your email" required aria-label="Your email"><button type="submit" aria-label="Send"><svg><use href="#i-send"/></svg></button></form>
-    </div>
+    <div class="foot-bot"><span>© 2026 Ayesha Ramzan</span><span>Lahore, Pakistan · <span id="pkt">--:--</span> PKT</span></div>
   </div>
-  <div class="wrap f-bottom"><span>© 2026 Ayesha Ramzan. All rights reserved.</span><span>Designed &amp; built with care ✦</span><a href="#top">Back to top ↑</a></div>
+  <p class="wordmark" aria-hidden="true">Ayesha<i>.</i></p>
 </footer>
-<div class="toast" id="toast">Email copied ✓</div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const lerp = (a,b,t) => a + (b-a)*t;
-
-  const loaderDone = window.__loaderDone;
-
-  /* footer form: opens an email to Ayesha with the visitor's address */
-  $('#fForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const v = $('#fEmail').value.trim();
-    location.href = 'mailto:ayeshazubram@gmail.com?subject=' + encodeURIComponent('Project enquiry from portfolio') + '&body=' + encodeURIComponent('Hi Ayesha,\n\nPlease get in touch with me at: ' + v + '\n');
-  });
-
-  /* nav */
-  const nav = $('#nav');
-  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), {passive:true});
-
-  /* custom cursor */
-  const arrow = $('.arrow');
-  let mx = innerWidth/2, my = innerHeight/2, mouseSeen = false, lastMove = 0;
-  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; mouseSeen = true; lastMove = performance.now(); if (fine) arrow.classList.add('on'); }, {passive:true});
-  document.addEventListener('mouseleave', () => arrow.classList.remove('on'));
-  const TRAIL = 18, dots = []; let trailOn = 0;
-  if (fine && !reduce) {
-    for (let i = 0; i < TRAIL; i++) {
-      const d = document.createElement('div'); d.className = 'trail';
-      const r = 4.5 * (1 - i / TRAIL * 0.7); d.style.width = d.style.height = (r*2) + 'px';
-      document.body.append(d); dots.push({el:d, x:mx, y:my, r});
-    }
-  }
-
-  /* portrait: head tilt + eyes follow the cursor */
-  const face = $('#face'), laptop = $('#laptop'), stage = $('#stage');
-  const chips = $$('.chip,.tag3d');
-
-  let tx = 0, ty = 0, cx = 0, cy = 0, idle = 0;
-  function target(){
-    const r = face.getBoundingClientRect();
-    const fx = r.left + r.width*0.5, fy = r.top + r.height*0.33;   // roughly between the eyes
-    let nx = (mx - fx) / (innerWidth*0.5), ny = (my - fy) / (innerHeight*0.6);
-    if (!mouseSeen) { idle += 0.012; nx = Math.sin(idle)*0.7; ny = Math.sin(idle*0.7)*0.35; }   // touch / no mouse: look around slowly
-    tx = Math.max(-1, Math.min(1, nx)); ty = Math.max(-1, Math.min(1, ny));
-  }
-  function frame(){
-    target();
-    cx = lerp(cx, tx, 0.08); cy = lerp(cy, ty, 0.08);
-    if (!reduce) chips.forEach(c => { const d = +c.dataset.depth; c.style.setProperty('--px', (cx*d).toFixed(1)+'px'); c.style.setProperty('--py', (cy*d*0.6).toFixed(1)+'px'); });
-    if (fine) {
-      arrow.style.transform = `translate(${mx}px,${my}px)`;
-      // dots only while the cursor is moving; they fade and fold back into the arrow when it stops
-      const moving = performance.now() - lastMove < 120;
-      trailOn = lerp(trailOn, moving ? 1 : 0, moving ? 0.25 : 0.08);
-      let px = mx, py = my;
-      dots.forEach((d,i) => { d.x = lerp(d.x, px, 0.42); d.y = lerp(d.y, py, 0.42); d.el.style.transform = `translate(${d.x - d.r}px,${d.y - d.r}px)`; d.el.style.opacity = (trailOn * (1 - i/dots.length*0.7)).toFixed(3); px = d.x; py = d.y; });
-    }
-    requestAnimationFrame(frame);
-  }
-  if (fine) requestAnimationFrame(frame);
-
-  /* skill bars fill when they scroll into view */
-  const skio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); skio.unobserve(e.target); } }), {threshold:.3});
-  $$('.sk-grid').forEach(g => skio.observe(g));
-
-  /* FAQ: keep one answer open at a time */
-  $$('.faq-item').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.faq-item').forEach(o => { if (o !== d) o.open = false; }); }));
-
-  /* autoplay videos only while visible */
-  const vio = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(()=>{}); } else v.pause();
-  }), {threshold:.25});
-  $$('video[data-autoplay]').forEach(v => vio.observe(v));
-
-  /* copy email */
-  const mailBtn = $('#mailBtn'), toast = $('#toast');
-  if (mailBtn) mailBtn.addEventListener('click', async () => {
-    const m = mailBtn.dataset.mail;
-    try { await navigator.clipboard.writeText(m); toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1800); }
-    catch { location.href = 'mailto:' + m; }
-  });
-
-  /* services: tap to open on touch */
-  $$('.svc').forEach(s => s.addEventListener('click', () => { if (!fine) { $$('.svc').forEach(o => o !== s && o.classList.remove('on')); s.classList.toggle('on'); } }));
-
-  /* word-by-word reveal text */
-  const rt = $('#revealText');
-  function split(node){
-    [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) {
-        const f = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) f.append(p); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = p; f.append(s); } });
-        n.replaceWith(f);
-      } else if (n.nodeType === 1 && n.tagName !== 'BR') { n.classList.add('w'); }
-    });
-  }
-  split(rt);
-  $$('.reveal-text').forEach(el => { if (el !== rt) split(el); });
-  const words = [...rt.querySelectorAll('.w')];
-
-  /* scroll-linked reveal: each word goes from blurred & faded to sharp as you scroll (and back when scrolling up) */
-  if (!reduce) {
-    let ticking = false;
-    const groups = $$('.reveal-text').map(el => ({el, ws:[...el.querySelectorAll('.w')]}));
-    const paint = () => {
-      ticking = false;
-      const vh = innerHeight;
-      groups.forEach(({el, ws}) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > vh * 2) return;
-        const n = Math.min(1, Math.max(0, (vh * 0.95 - r.top) / (vh * 0.3))) * (ws.length + 2);
-        ws.forEach((w, i) => w.style.setProperty('--t', Math.min(1, Math.max(0, (n - i) / 2)).toFixed(3)));
-      });
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, {passive:true});
-    addEventListener('resize', paint);
-    paint();
-  }
-
-  if (reduce) { $$('.reveal-text .w').forEach(w => w.classList.add('lit')); loaderDone.then(() => document.body.classList.add('ready')); return; }
-
-  /* phones & small screens: light CSS animations driven by IntersectionObserver, no animation library */
-  function lite(){
-    document.body.classList.add('lite');
-    loaderDone.then(() => document.body.classList.add('ready'));
-    $$('[data-count]').forEach(el => el.textContent = el.dataset.count + (el.dataset.suffix || ''));
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
-    $$('.pcard,.ab2-points li,.ab2-card,.pr-list li,.faq-item,.svc,.works-head h2,.cta-band h2').forEach(el => io.observe(el));
-  }
-  if (!fine || innerWidth < 900) { lite(); return; }
-
-  /* desktop: load GSAP on demand (pinned versions, integrity-checked) */
-  const loadScript = (src, integrity) => new Promise((res, rej) => {
-    const sc = document.createElement('script'); sc.src = src; sc.integrity = integrity; sc.crossOrigin = 'anonymous'; sc.referrerPolicy = 'no-referrer';
-    sc.onload = res; sc.onerror = rej; document.head.append(sc);
-  });
-  loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', 'sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt')
-    .then(() => loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', 'sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d'))
-    .then(runGsap)
-    .catch(lite);   // CDN blocked or offline: fall back to the light animations
-
-  function runGsap(){
-  gsap.registerPlugin(ScrollTrigger);
-
-  /* hero intro */
-  const tl = gsap.timeline({paused:true, defaults:{ease:'expo.out'}});
-  loaderDone.then(() => tl.play());
-  tl.from('.hero h1 .line>span', {yPercent:110, duration:1.2, stagger:.12})
-    .from('.h-in', {y:24, opacity:0, duration:1, stagger:.08}, '-=.9')
-    .from('#stage .face', {scale:.85, opacity:0, duration:1.4}, '-=1.2')
-    .from('#stage .laptop', {y:80, opacity:0, duration:1.1}, '-=1.1')
-    .from('#stage .chip', {scale:0, opacity:0, duration:.8, stagger:.1, ease:'back.out(2)'}, '-=.7')
-    .from('.hint,.scroll-cue', {opacity:0, duration:.8}, '-=.4');
-  $$('[data-count]').forEach(el => {
-    const n = +el.dataset.count, suf = el.dataset.suffix || '', o = {v:0};
-    loaderDone.then(() => gsap.to(o, {v:n, duration:1.6, delay:.6, ease:'power2.out', onUpdate:() => el.textContent = Math.round(o.v) + suf}));
-  });
-
-  /* below-the-fold animations are set up after the intro, when the main thread is free */
-  const whenIdle = cb => ('requestIdleCallback' in window) ? requestIdleCallback(cb, {timeout:1200}) : setTimeout(cb, 200);
-  loaderDone.then(() => whenIdle(() => {
-    /* about text lights up word by word on scroll */
-    gsap.from('.ab2-points li,.ab2-card', {y:40, opacity:0, stagger:.1, duration:.9, ease:'power3.out', scrollTrigger:{trigger:'.ab2', start:'top 80%'}});
-
-    /* WORKS: cards rise in from their side; giant background text drifts with scroll */
-    gsap.utils.toArray('.pcard').forEach((c,i) => {
-      gsap.from(c, {y:90, x: innerWidth > 900 ? (i%2 ? -60 : 60) : 0, opacity:0, duration:1.1, ease:'power3.out', scrollTrigger:{trigger:c, start:'top 88%'}});
-    });
-    gsap.utils.toArray('.svc').forEach(el => gsap.from(el, {y:50, opacity:0, filter:'blur(8px)', duration:1.3, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 92%'}}));
-    gsap.from('.pr-list li', {y:40, opacity:0, stagger:.1, duration:.9, ease:'power3.out', scrollTrigger:{trigger:'.pr-list', start:'top 82%'}});
-    gsap.from('.faq-item', {y:30, opacity:0, stagger:.06, duration:.8, ease:'power3.out', scrollTrigger:{trigger:'.faq-list', start:'top 85%'}});
-    gsap.to('.wb-row.r1', {xPercent:-12, ease:'none', scrollTrigger:{trigger:'.works', start:'top bottom', end:'bottom top', scrub:true}});
-    gsap.fromTo('.wb-row.r2', {xPercent:-12}, {xPercent:0, ease:'none', scrollTrigger:{trigger:'.works', start:'top bottom', end:'bottom top', scrub:true}});
-
-    /* section headings + cards */
-    gsap.utils.toArray('.works-head h2,.cta-band h2').forEach(h => gsap.from(h, {y:60, opacity:0, duration:1.1, ease:'expo.out', scrollTrigger:{trigger:h, start:'top 88%'}}));
-
-    /* marquees react to scroll speed */
-    gsap.to('.marquee', {xPercent:-4, ease:'none', scrollTrigger:{trigger:'.marquee', start:'top bottom', end:'bottom top', scrub:true}});
-
-    ScrollTrigger.refresh();
-  }));
-  if (document.readyState === 'complete') ScrollTrigger.refresh(); else addEventListener('load', () => ScrollTrigger.refresh());
-  }
-});
-</script>
 </body>
 </html>

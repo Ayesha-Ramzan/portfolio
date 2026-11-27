@@ -10,12 +10,11 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=flat-square&logo=greensock&logoColor=black)
 ![Lighthouse](https://img.shields.io/badge/Accessibility%20%C2%B7%20SEO%20%C2%B7%20Best%20practices-100-2FB36D?style=flat-square&logo=lighthouse&logoColor=white)
 
 <br>
 
-<a href="https://ayesha-ramzan.vercel.app"><img src="assets/preview-pearl.webp" alt="Portfolio preview" width="900"></a>
+<a href="https://ayesha-ramzan.vercel.app"><img src="assets/preview.webp" alt="Portfolio preview" width="900"></a>
 
 </div>
 
@@ -23,12 +22,12 @@
 
 ## Highlights
 
-- **Multi-page site** — Home, About, Work, Services and Contact, each with its own page and a dock-style navigation bar
-- **Motion with purpose** — intro loader, rotating headline, orbit rings around the portrait, blur-to-sharp headings and smooth scroll reveals
-- **Custom cursor** — arrow cursor with a dot trail that appears only while the mouse moves
-- **Fast on phones** — GSAP loads on desktop only; phones get lightweight CSS animations instead
-- **Fully responsive** — tested from 320 px phones to wide desktop screens, with no horizontal scroll
-- **Secure by default** — Content-Security-Policy, Subresource Integrity on third-party scripts, HTTPS everywhere, no stored user data
+- **Multi-page site**: Home, About, Work, Services and Contact, with a floating dock navigation
+- **Clean volt design**: white canvas, Inter Tight headlines, mono labels and one electric-lime accent
+- **Motion with purpose**: rotating hero role, stack marquee, tilted process cards and soft scroll reveals
+- **Fast and light**: plain HTML, CSS and a 4 KB script, no frameworks or third-party JS
+- **Fully responsive**: the dock moves to the bottom on phones, with no horizontal scroll
+- **Secure by default**: Content-Security-Policy, scripts only from the site itself, no stored user data
 
 ## Pages
 
@@ -50,7 +49,7 @@ portfolio/
 ├── services.html     # Services
 ├── contact.html      # Contact
 ├── styles.css        # Shared design system and page styles
-├── site.js           # Shared behaviour for inner pages (cursor, reveals, form)
+├── site.js           # Shared behaviour: reveals, rotating role, FAQ, clock, form
 └── assets/           # Optimised images (WebP) and short MP4 previews
 ```
 
