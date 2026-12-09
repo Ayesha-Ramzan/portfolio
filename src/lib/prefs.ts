@@ -13,8 +13,8 @@ const subscribe = (l: () => void) => {
 };
 
 export function getTheme(): Theme {
-  if (typeof document === "undefined") return "dark";
-  return (document.documentElement.dataset.theme as Theme) || "dark";
+  if (typeof document === "undefined") return "light";
+  return (document.documentElement.dataset.theme as Theme) || "light";
 }
 export function setTheme(t: Theme) {
   document.documentElement.dataset.theme = t;
@@ -24,7 +24,7 @@ export function setTheme(t: Theme) {
   emit();
 }
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, getTheme, () => "dark");
+  return useSyncExternalStore(subscribe, getTheme, () => "light");
 }
 
 let soundOn = false;
