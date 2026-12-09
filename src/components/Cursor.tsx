@@ -26,7 +26,10 @@ export default function Cursor() {
       y = e.clientY;
       setOn(true);
       if (!raf) raf = requestAnimationFrame(loop);
-      const t = (e.target as Element)?.closest?.("a, button, [data-cursor], input, textarea, select, label, summary");
+      check(e.target);
+    };
+    const check = (el: EventTarget | null) => {
+      const t = ((el as Element | null)?.closest?.("a, button, [role=button], [role=tab], [data-cursor], input, textarea, select, label, summary") ?? null) as Element | null;
       if (t !== target) {
         target = t;
         const field = !!t && t.matches("input, textarea, select");
@@ -37,8 +40,8 @@ export default function Cursor() {
     };
     const loop = () => {
       // ball trails the pointer a little
-      bx += (x - bx) * 0.22;
-      by += (y - by) * 0.22;
+      bx += (x - bx) * 0.4;
+      by += (y - by) * 0.4;
       // eyes look along the pointer's velocity, easing back to centre when it stops
       const vx = x - lx, vy = y - ly;
       lx = x; ly = y;
@@ -66,7 +69,9 @@ export default function Cursor() {
       shut = window.setTimeout(() => kids.forEach((k) => (k.style.transform = "")), 130);
     }, 3200);
 
+    const over = (e: PointerEvent) => check(e.target);
     window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerover", over, { passive: true });
     document.addEventListener("pointerleave", leave);
     window.addEventListener("pointerdown", pd);
     window.addEventListener("pointerup", pu);
@@ -76,6 +81,7 @@ export default function Cursor() {
       window.clearTimeout(shut);
       document.documentElement.classList.remove("has-cursor");
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerover", over);
       document.removeEventListener("pointerleave", leave);
       window.removeEventListener("pointerdown", pd);
       window.removeEventListener("pointerup", pu);
@@ -86,7 +92,7 @@ export default function Cursor() {
     <div aria-hidden className={`pointer-events-none fixed inset-0 z-[200] transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}>
       <div ref={ball} className="absolute left-0 top-0 will-change-transform">
         <div
-          className="relative -translate-x-1/2 -translate-y-1/2 rounded-full transition-[width,height,transform] duration-300 ease-out"
+          className="relative -translate-x-1/2 -translate-y-1/2 rounded-full transition-[width,height,transform] duration-150 ease-out"
           style={{
             width: hover ? 44 : 26,
             height: hover ? 44 : 26,
