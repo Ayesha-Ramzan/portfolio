@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root,
+[data-theme="dark"] {
+  /* Nordic Calm, night: slate #2B3540 as the base, steel #557A93 and sand #D8C3A5 as accents */
+  --bg: #1d242c;
+  --surface: #2b3540;
+  --raise: #323d49;
+  --ink: #f2f4f3;
+  --muted: #a9b4bf;
+  --faint: #66727e;
+  --line: rgb(242 244 243 / 0.09);
+  --line-2: rgb(242 244 243 / 0.17);
+  --iris: #8fb3cb; /* steel, lifted for dark */
+  --iris-soft: rgb(143 179 203 / 0.14);
+  --azure: #d8c3a5; /* sand */
+  --sand: #d8c3a5;
+  --coral: #e07a5f;
+  --mint: #8fb3cb;
+  --grad-mid: #f2f4f3;
+  --ghost: rgb(242 244 243 / 0.05);
+  --shadow: rgb(0 0 0 / 0.6);
+  --lamp-off: #36414d;
+  --name-shadow: rgb(0 0 0 / 0.35);
+  --cta: #d8c3a5;
+  --cta-ink: #2b3540;
+  --solid: #557a93;
+  --solid-ink: #ffffff;
+  --shard-a: #557a93;
+  --shard-a2: #3b5568;
+  --shard-b: #d8c3a5;
+  --shard-b2: #9c8667;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  /* Nordic Calm: white page, #F2F4F3 cards, #2B3540 text, #557A93 steel, #D8C3A5 sand */
+  --bg: #ffffff;
+  --surface: #f2f4f3;
+  --raise: #e9edec;
+  --ink: #2b3540;
+  --muted: #5e6b77;
+  --faint: #a4adb5;
+  --line: rgb(43 53 64 / 0.1);
+  --line-2: rgb(43 53 64 / 0.2);
+  --iris: #557a93;
+  --iris-soft: rgb(85 122 147 / 0.12);
+  --azure: #8a6c44; /* sand, deepened so it reads as text */
+  --sand: #d8c3a5;
+  --coral: #c8553d;
+  --mint: #557a93;
+  --grad-mid: #2b3540;
+  --ghost: rgb(43 53 64 / 0.05);
+  --shadow: rgb(43 53 64 / 0.22);
+  --lamp-off: #dde2e1;
+  --name-shadow: #d8c3a5;
+  --cta: #d8c3a5;
+  --cta-ink: #2b3540;
+  --solid: #2b3540;
+  --solid-ink: #ffffff;
+  --shard-a: #557a93;
+  --shard-a2: #2b3540;
+  --shard-b: #d8c3a5;
+  --shard-b2: #a68c66;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raise: var(--raise);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ghost: var(--ghost);
+  --color-iris: var(--iris);
+  --color-iris-soft: var(--iris-soft);
+  --color-azure: var(--azure);
+  --color-coral: var(--coral);
+  --color-mint: var(--mint);
+  --color-sand: var(--sand);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
+  --color-solid: var(--solid);
+  --color-solid-ink: var(--solid-ink);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.5s, color 0.5s;
+}
+
+::selection {
+  background: var(--iris);
+  color: var(--bg);
+}
+
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+@layer components {
+  .grad {
+    background: linear-gradient(90deg, var(--iris) 0%, var(--iris) 30%, var(--grad-mid) 62%, var(--azure) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grid-bg {
+    background-image: radial-gradient(circle at 1px 1px, var(--ghost) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+  /* section label above each heading ("02 — EDUCATION"): heavier and darker so it reads clearly */
+  .eyebrow-head {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .eyebrow {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .card {
+    background: linear-gradient(180deg, var(--ghost), transparent 140%);
+    border: 1px solid var(--line);
+    border-radius: 1.1rem;
+  }
+  .panel {
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
+    border: 1px solid var(--line-2);
+    backdrop-filter: blur(18px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 30px 60px -30px var(--shadow);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid var(--line);
+    background: var(--ghost);
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .pill-on {
+    border-color: color-mix(in srgb, var(--iris) 50%, transparent) !important;
+    background: var(--iris-soft) !important;
+    color: var(--iris) !important;
+  }
+  .btn-go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #6a8ea6, #557a93);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 8px 30px -8px rgb(85 122 147 / 0.6);
+    transition: filter 0.2s, transform 0.2s;
+  }
+  .btn-go:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    color: var(--ink);
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--azure); color: var(--azure); }
+  .btn-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+    transition: transform 0.2s, filter 0.2s;
+  }
+  .btn-light:hover { transform: translateY(-1px); filter: brightness(0.92); }
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-2);
+  }
+  .kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.3rem;
+    border-radius: 0.35rem;
+    border: 1px solid var(--line-2);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+}
+
+/* ---------- motion ---------- */
+.marquee { display: flex; width: max-content; animation: marquee var(--dur, 38s) linear infinite; }
+.marquee.rev { animation-direction: reverse; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* nothing animates in a section that is off screen (see PauseOffscreen) */
+[data-offscreen] *, [data-offscreen] { animation-play-state: paused !important; }
+
+/* ambient loops, all transform-only so they run on the compositor without script */
+@keyframes shard-tumble {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  33% { transform: rotateX(28deg) rotateY(120deg) rotateZ(8deg); }
+  66% { transform: rotateX(-18deg) rotateY(240deg) rotateZ(-6deg); }
+  100% { transform: rotateX(0deg) rotateY(360deg) rotateZ(0deg); }
+}
+.shard-tumble { transform-style: preserve-3d; animation: shard-tumble 20s linear infinite; will-change: transform; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.bob { animation: bob 5s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012); } }
+.breathe { animation: breathe 5s ease-in-out infinite; }
+@keyframes sweep { 0% { transform: translateX(-120%); } 35%, 100% { transform: translateX(320%); } }
+.sweep { animation: sweep 6.9s ease-in-out infinite; }
+@keyframes pulse-soft { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.pulse { display: inline-block; animation: pulse-soft 1.4s ease-in-out infinite; }
+
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+.blink { transform-origin: center; transform-box: fill-box; animation: blink 4.5s infinite; }
+
+@keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.drift { animation: drift 7s ease-in-out infinite; }
+
+.snd-bars i { display: block; width: 2px; border-radius: 2px; background: currentColor; height: calc(var(--h) * 100%); transform-origin: bottom; }
+.snd-bars[data-on="true"] i { animation: eq 0.9s ease-in-out infinite alternate; }
+@keyframes eq { 0% { transform: scaleY(0.3); } 100% { transform: scaleY(1.25); } }
+
+@keyframes wave { 0%, 100% { transform: translateX(0) scaleY(1); } 50% { transform: translateX(-4%) scaleY(1.18); } }
+.wave { animation: wave var(--dur, 14s) ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+
+@keyframes ping-soft { 0% { transform: scale(0.6); opacity: 0.8; } 100% { transform: scale(2.4); opacity: 0; } }
+.ping-soft { animation: ping-soft 2.2s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee, .blink, .drift, .wave, .ping-soft, .snd-bars i, .shard-tumble, .bob, .breathe, .sweep, .pulse { animation: none !important; }
+}
+
+/* hero name: solid colour with a stepped 3D extrusion and a soft cast shadow */
+@layer components {
+  /* first name: steel with a deeper-steel edge */
+  .name-green {
+    color: #557a93;
+    text-shadow: 0 1px 0 #4c6e85, 0 2px 0 #456479, 0 3px 0 #3e5a6d, 0 4px 0 #375061, 0 5px 0 #304656, 0 7px 0 var(--name-shadow), 0 12px 18px rgb(43 53 64 / 0.14);
+  }
+  .name-ink {
+    color: var(--ink);
+    text-shadow: 0 2px 0 var(--name-shadow), 0 4px 0 var(--name-shadow), 0 6px 0 var(--name-shadow), 0 12px 18px rgb(43 53 64 / 0.14);
+  }
+  /* last name: slate with a sand edge */
+  .name-blue {
+    color: #2b3540;
+    text-shadow: 0 1px 0 #c9b18e, 0 2px 0 #c4ab87, 0 3px 0 #bfa580, 0 4px 0 #b99f79, 0 5px 0 #b39972, 0 7px 0 rgb(43 53 64 / 0.12), 0 12px 18px rgb(43 53 64 / 0.14);
+  }
+  [data-theme="dark"] .name-green {
+    color: #8fb3cb;
+    text-shadow: 0 1px 0 #7b9fb7, 0 2px 0 #6d91a9, 0 3px 0 #61859d, 0 4px 0 #557a93, 0 5px 0 #4b6e85, 0 7px 0 var(--name-shadow), 0 12px 18px rgb(0 0 0 / 0.3);
+  }
+  [data-theme="dark"] .name-blue {
+    color: #d8c3a5;
+    text-shadow: 0 1px 0 #c4ae8e, 0 2px 0 #b59f7f, 0 3px 0 #a89272, 0 4px 0 #9a8466, 0 5px 0 #8c775a, 0 7px 0 var(--name-shadow), 0 12px 18px rgb(0 0 0 / 0.3);
+  }
+}
