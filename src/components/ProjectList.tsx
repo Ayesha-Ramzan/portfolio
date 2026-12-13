@@ -41,11 +41,7 @@ export default function ProjectList({ list }: { list: Project[] }) {
           >
             <span className="relative m-2 block aspect-[16/10] overflow-hidden rounded-2xl bg-raise">
               {p.image ? (
-                <>
-                  {/* soft copy fills the frame; the real screenshot sits on top, whole and uncropped */}
-                  <Image src={p.image} alt="" aria-hidden fill sizes="10rem" className="scale-110 object-cover opacity-60 blur-xl" />
-                  <Image src={p.image} alt={`${p.name} screenshot`} fill sizes="(min-width: 1280px) 28rem, (min-width: 640px) 50vw, 100vw" className="object-contain" />
-                </>
+                  <Image src={p.image} alt={`${p.name} screenshot`} fill unoptimized className="object-contain" />
               ) : (
                 <Placeholder p={p} />
               )}

@@ -123,10 +123,11 @@ function Spotlight({ list }: { list: Project[] }) {
                 </span>
                 <span className="flex-1 truncate rounded-md bg-bg px-3 py-1 text-center font-mono text-[0.6rem] text-muted">{host(p.live ?? p.code)}</span>
               </div>
-              <div className="relative aspect-[16/10] bg-bg">
+              <div className={`relative bg-bg ${p.image ? "" : "aspect-[16/10]"}`}>
                 {p.image ? (
-                  <motion.div initial={{ scale: 1.06 }} animate={{ scale: 1 }} transition={{ duration: 1.2 }} className="absolute inset-0">
-                    <Image src={p.image} alt={`${p.name} screenshot`} fill sizes="(min-width: 1024px) 44rem, 100vw" className="object-cover object-top" />
+                  <motion.div initial={{ scale: 1.06 }} animate={{ scale: 1 }} transition={{ duration: 1.2 }} >
+                    {/* natural ratio: the whole screenshot, served as the original file */}
+                    <Image src={p.image} alt={`${p.name} screenshot`} width={1400} height={875} unoptimized className="block h-auto w-full" />
                   </motion.div>
                 ) : (
                   <div className="grid h-full place-items-center">

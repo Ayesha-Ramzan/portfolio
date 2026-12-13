@@ -106,8 +106,8 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
               <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
               <span className="ml-3 truncate rounded-md bg-bg px-3 py-1 font-mono text-[0.65rem] text-muted">{host || `${p.slug}.local`}</span>
             </div>
-            <div className="relative aspect-[16/9] bg-[#f4f4f1]">
-              <Image src={p.image} alt={`${p.name} screenshot`} fill priority sizes="(min-width: 1440px) 88rem, 100vw" className="object-contain" />
+            <div className="bg-[#f4f4f1]">
+              <Image src={p.image} alt={`${p.name} screenshot`} width={1400} height={875} priority unoptimized className="block h-auto w-full" />
             </div>
           </figure>
         )}
