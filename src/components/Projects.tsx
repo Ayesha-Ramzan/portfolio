@@ -54,15 +54,15 @@ function Spotlight({ list }: { list: Project[] }) {
         className={`relative flex min-w-0 items-center gap-3 rounded-xl px-3 py-2 text-left transition ${k === i ? "" : "opacity-60 hover:opacity-100"}`}
       >
         {k === i && <motion.span layoutId={compact ? "pjf" : "pjt"} className="absolute inset-0 rounded-xl border border-line-2 bg-raise" />}
-        <span className="relative">
+        <span className={`relative ${compact ? "" : "hidden sm:block"}`}>
           <ProjIcon p={f} size={compact ? "h-6 w-6" : "h-9 w-9"} />
         </span>
         {compact ? (
           <span className={`relative whitespace-nowrap font-mono text-[0.6rem] uppercase tracking-wider ${k === i ? "text-iris" : ""}`}>{f.name}</span>
         ) : (
           <span className="relative min-w-0">
-            <span className="block truncate font-display text-lg font-semibold">{f.name}</span>
-            <span className="block truncate font-mono text-[0.52rem] uppercase tracking-widest text-muted">{f.kind} · {f.year}</span>
+            <span className="block font-display text-base font-semibold leading-tight sm:truncate sm:text-lg">{f.name}</span>
+            <span className="mt-1 block font-mono text-[0.52rem] sm:truncate uppercase tracking-widest text-muted">{f.kind} · {f.year}</span>
           </span>
         )}
       </button>

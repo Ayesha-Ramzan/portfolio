@@ -19,6 +19,69 @@ const stacks: string[][] = [
   ["Wake word", "STT", "TTS", "Python"],
 ];
 
+const cardClass = "flex flex-col overflow-hidden rounded-3xl border border-line-2 bg-gradient-to-br from-raise to-surface p-6 sm:p-9";
+
+function CardBody({ index }: { index: number }) {
+  const s = services[index];
+  return (
+    <>
+                <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-iris/15 blur-3xl" />
+                <span aria-hidden className="pointer-events-none absolute -bottom-6 right-4 font-display text-[9rem] font-bold leading-none text-ghost" style={{ WebkitTextStroke: "1px var(--line)" }}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <p className="relative font-mono text-[0.58rem] uppercase tracking-[0.2em] text-iris">
+                  {String(index + 1).padStart(2, "0")} · {s.tag}
+                </p>
+                <h3 className="relative mt-3 font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-bold tracking-tight">{s.title}</h3>
+                <p className="relative mt-3 max-w-lg text-muted">{s.text}</p>
+                <ul className="relative mt-6 grid gap-x-8 gap-y-3 border-t border-line pt-5 sm:grid-cols-2">
+                  {s.chips.map((c, k) => (
+                    <li key={c} className="flex gap-3 text-sm">
+                      <span className="font-mono text-[0.6rem] text-iris">{String(k + 1).padStart(2, "0")}</span>
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+                {projectsForService(s.title).length > 0 && (
+                  <div className="relative mt-6">
+                    <p className="font-mono text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-muted">Built this way · {String(projectsForService(s.title).length).padStart(2, "0")} projects</p>
+                    <div className="mt-2.5 flex flex-wrap gap-2">
+                      {projectsForService(s.title)
+                        .slice(0, 5)
+                        .map((p) => (
+                          <Link key={p.slug} href={`/projects/${p.slug}`} className="group flex items-center gap-2 rounded-xl border border-line bg-bg/60 py-1 pl-1 pr-3 text-xs font-medium transition hover:border-iris hover:text-iris">
+                            {p.image ? (
+                              <span className="relative h-7 w-10 overflow-hidden rounded-lg border border-line">
+                                <Image src={p.image} alt="" fill sizes="40px" className="object-cover object-top transition group-hover:scale-110" />
+                              </span>
+                            ) : (
+                              <span className="grid h-7 w-10 place-items-center rounded-lg bg-iris/15 font-mono text-[0.55rem] font-bold text-iris">{p.name.slice(0, 2)}</span>
+                            )}
+                            {p.name}
+                          </Link>
+                        ))}
+                    </div>
+                  </div>
+                )}
+                <div className="relative mt-auto pt-6">
+                  <div className="flex flex-wrap gap-1.5">
+                    {(stacks[index] ?? []).map((t) => (
+                      <span key={t} className="chip !text-[0.55rem]">{t}</span>
+                    ))}
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <a href="/contact" className="btn-light px-4 py-2 font-mono text-[0.6rem] uppercase tracking-wider">
+                      Start a project <ArrowRight className="h-3 w-3" />
+                    </a>
+                    <button onClick={() => window.dispatchEvent(new Event("open-aira"))} className="btn-ghost px-4 py-2 font-mono text-[0.6rem] uppercase tracking-wider">
+                      Ask Aira about it
+                    </button>
+                  </div>
+                </div>
+    </>
+  );
+}
+
 function Pinned() {
   const wrap = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
@@ -52,7 +115,7 @@ function Pinned() {
   const s = services[active];
 
   return (
-    <div ref={wrap} style={{ height: `${n * 70 + 30}vh` }} className="relative">
+    <div ref={wrap} style={{ height: `${n * 70 + 30}vh` }} className="relative hidden sm:block">
       <div className="sticky top-0 flex h-[100svh] items-center py-24">
         <div className="grid w-full gap-10 lg:grid-cols-[1fr_1.35fr] lg:items-center">
           <div>
@@ -86,61 +149,9 @@ function Pinned() {
                 animate={{ opacity: 1, y: 0, rotateX: 0 }}
                 exit={{ opacity: 0, y: -60, scale: 0.96 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0 overflow-hidden rounded-3xl border border-line-2 bg-gradient-to-br from-raise to-surface p-7 sm:p-9"
+                className={`absolute inset-0 ${cardClass}`}
               >
-                <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-iris/15 blur-3xl" />
-                <span aria-hidden className="pointer-events-none absolute -bottom-6 right-4 font-display text-[9rem] font-bold leading-none text-ghost" style={{ WebkitTextStroke: "1px var(--line)" }}>
-                  {String(active + 1).padStart(2, "0")}
-                </span>
-                <p className="relative font-mono text-[0.58rem] uppercase tracking-[0.2em] text-iris">
-                  {String(active + 1).padStart(2, "0")} · {s.tag}
-                </p>
-                <h3 className="relative mt-3 font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-bold tracking-tight">{s.title}</h3>
-                <p className="relative mt-3 max-w-lg text-muted">{s.text}</p>
-                <ul className="relative mt-6 grid gap-x-8 gap-y-3 border-t border-line pt-5 sm:grid-cols-2">
-                  {s.chips.map((c, k) => (
-                    <li key={c} className="flex gap-3 text-sm">
-                      <span className="font-mono text-[0.6rem] text-iris">{String(k + 1).padStart(2, "0")}</span>
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-                {projectsForService(s.title).length > 0 && (
-                  <div className="relative mt-6">
-                    <p className="font-mono text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-muted">Built this way · {String(projectsForService(s.title).length).padStart(2, "0")} projects</p>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
-                      {projectsForService(s.title)
-                        .slice(0, 5)
-                        .map((p) => (
-                          <Link key={p.slug} href={`/projects/${p.slug}`} className="group flex items-center gap-2 rounded-xl border border-line bg-bg/60 py-1 pl-1 pr-3 text-xs font-medium transition hover:border-iris hover:text-iris">
-                            {p.image ? (
-                              <span className="relative h-7 w-10 overflow-hidden rounded-lg border border-line">
-                                <Image src={p.image} alt="" fill sizes="40px" className="object-cover object-top transition group-hover:scale-110" />
-                              </span>
-                            ) : (
-                              <span className="grid h-7 w-10 place-items-center rounded-lg bg-iris/15 font-mono text-[0.55rem] font-bold text-iris">{p.name.slice(0, 2)}</span>
-                            )}
-                            {p.name}
-                          </Link>
-                        ))}
-                    </div>
-                  </div>
-                )}
-                <div className="absolute inset-x-7 bottom-7 sm:inset-x-9 sm:bottom-9">
-                  <div className="flex flex-wrap gap-1.5">
-                    {(stacks[active] ?? []).map((t) => (
-                      <span key={t} className="chip !text-[0.55rem]">{t}</span>
-                    ))}
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <a href="/contact" className="btn-light px-4 py-2 font-mono text-[0.6rem] uppercase tracking-wider">
-                      Start a project <ArrowRight className="h-3 w-3" />
-                    </a>
-                    <button onClick={() => window.dispatchEvent(new Event("open-aira"))} className="btn-ghost px-4 py-2 font-mono text-[0.6rem] uppercase tracking-wider">
-                      Ask Aira about it
-                    </button>
-                  </div>
-                </div>
+                <CardBody index={active} />
               </motion.article>
             </AnimatePresence>
           </div>
@@ -157,6 +168,14 @@ export default function Services() {
       <section id="services" className="relative mx-auto max-w-[90rem] px-5 pt-24 sm:px-8 md:pt-32">
         <SectionHead sid="services" title="What I" accent="deliver." deck={`${services.length} ways to work together — each one backed by the skills above.`} />
         <Pinned />
+        {/* phones: every service in full, no pinning, so nothing gets squeezed */}
+        <div className="mt-10 space-y-4 sm:hidden">
+          {services.map((x, i) => (
+            <article key={x.title} className={`relative ${cardClass}`}>
+              <CardBody index={i} />
+            </article>
+          ))}
+        </div>
       </section>
 
       <Section id="process">

@@ -67,7 +67,31 @@ export default function Education() {
   const vine = `M${pts.join(" L")}`;
 
   return (
-    <section id="education" aria-label="Education" className="relative" style={{ height: `${100 + (total - 100) * 1.4}vh` }} ref={wrap}>
+    <section id="education" aria-label="Education" className="relative">
+      {/* phones: a plain vertical timeline, the sideways track has no room there */}
+      <div className="px-5 py-20 sm:hidden">
+        <p className="eyebrow-head section-tag">
+          <span className="text-iris">{meta.index}</span> — {meta.label}
+        </p>
+        <h2 className="mt-6 font-display text-5xl font-bold leading-[1.02] tracking-tight">
+          Where it <Accent>grows.</Accent>
+        </h2>
+        <ol className="mt-8 space-y-4 border-l border-line-2 pl-4">
+          {education.map((e) => (
+            <li key={e.school} className="panel rounded-2xl p-5">
+              <p className="font-mono text-[0.6rem] uppercase tracking-widest text-iris">
+                {e.period ?? "Ongoing"} · {e.status}
+              </p>
+              <h3 className="mt-3 font-display text-xl font-semibold leading-tight">{e.school}</h3>
+              <p className="mt-1 text-sm text-muted">{e.program}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{e.note}</p>
+            </li>
+          ))}
+        </ol>
+        <PageLink sid="education" className="mt-8" />
+      </div>
+
+      <div className="relative hidden sm:block" style={{ height: `${100 + (total - 100) * 1.4}vh` }} ref={wrap}>
       <div
         className="sticky top-0 h-[100svh] select-none overflow-hidden border-y border-line"
         onPointerDown={(e) => (drag.current = { x: e.clientX })}
@@ -177,6 +201,7 @@ export default function Education() {
         <div className="absolute inset-x-5 bottom-6 h-px bg-line sm:inset-x-8">
           <motion.span style={{ scaleX: p }} className="absolute inset-0 origin-left bg-gradient-to-r from-iris to-azure" />
         </div>
+      </div>
       </div>
     </section>
   );
