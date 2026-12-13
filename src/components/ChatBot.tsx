@@ -5,10 +5,9 @@ import { ArrowUp, X, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import AiraAvatar from "./AiraAvatar";
 import { assistant } from "@/data/profile";
+import { MAX_CHAT_CHARS, MAX_CHAT_MESSAGES, type ChatMessage } from "@/lib/chat";
 import { sfx } from "@/lib/prefs";
 import { sections } from "@/lib/sections";
-
-type Msg = { role: "user" | "assistant"; text: string };
 
 export default function ChatBot() {
   const [open, setOpen] = useState(false);
@@ -22,7 +21,7 @@ export default function ChatBot() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   const small = compact && !open;
-  const [messages, setMessages] = useState<Msg[]>([{ role: "assistant", text: assistant.greeting }]);
+  const [messages, setMessages] = useState<ChatMessage[]>([{ role: "assistant", text: assistant.greeting }]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
@@ -84,7 +83,7 @@ export default function ChatBot() {
   async function send(text: string) {
     const q = text.trim();
     if (!q || busy) return;
-    const history: Msg[] = [...messages, { role: "user", text: q }];
+    const history: ChatMessage[] = [...messages, { role: "user", text: q }];
     setMessages([...history, { role: "assistant", text: "" }]);
     setInput("");
     setBusy(true);
@@ -92,8 +91,12 @@ export default function ChatBot() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.slice(1) }),
+        body: JSON.stringify({ messages: history.slice(1).slice(-MAX_CHAT_MESSAGES) }),
       });
+      if (res.status === 429) {
+        setMessages([...history, { role: "assistant", text: await res.text() || "Please wait a minute and try again." }]);
+        return;
+      }
       if (!res.ok || !res.body) throw new Error(String(res.status));
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
@@ -104,6 +107,9 @@ export default function ChatBot() {
         acc += decoder.decode(value, { stream: true });
         setMessages([...history, { role: "assistant", text: acc }]);
       }
+      acc += decoder.decode();
+      if (!acc.trim()) throw new Error("Empty chat reply");
+      setMessages([...history, { role: "assistant", text: acc }]);
     } catch {
       setMessages([
         ...history,
@@ -194,7 +200,7 @@ export default function ChatBot() {
                 ),
               )}
               {thinking && (
-                <div className="flex items-center gap-2">
+                <div role="status" aria-label="Aira is thinking" className="flex items-center gap-2">
                   <AiraAvatar size={26} />
                   <span className="flex gap-1 rounded-2xl bg-raise px-3.5 py-3">
                     {[0, 1, 2].map((d) => (
@@ -230,10 +236,10 @@ export default function ChatBot() {
                 ref={inputRef}
                 rows={1}
                 value={input}
-                maxLength={600}
+                maxLength={MAX_CHAT_CHARS}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
+                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                     e.preventDefault();
                     send(input);
                   }

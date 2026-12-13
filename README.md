@@ -29,3 +29,16 @@ Open http://localhost:3000.
 - `npm run dev`: development server
 - `npm run build`: production build
 - `npm run lint`: ESLint
+
+## Tests
+
+```bash
+npm ci
+npx playwright install chromium
+npm run lint
+npm test
+```
+
+`npm run test:unit` runs the portfolio and chat logic tests, including Gemini SDK calls backed by fixture responses. `npm run test:e2e` builds the app and starts its own server on `127.0.0.1:3210` for HTTP integration and Chromium browser tests. It disables the live Gemini key and uses fresh browser contexts. The contact test captures the email draft URL in Chromium without sending an email.
+
+The portfolio reads its content from TypeScript and keeps theme preferences in the browser. There is no database, account system, or authenticated CRUD API to seed or exercise.

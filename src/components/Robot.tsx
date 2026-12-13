@@ -9,7 +9,7 @@ import { sfx } from "@/lib/prefs";
 /*
  * The android (public/android-4.webp, background removed, full head) standing in a 4:5 box, fading out at
  * the bottom so it sits on the page itself. Hover or tap the helmet and it dissolves into Ayesha's own face
- * (the avatar illustration) inside a glowing green ring.
+ * (the avatar illustration) inside a glowing ring.
  */
 
 // Helmet position inside the 4:5 box, as fractions of its width / height.
@@ -64,7 +64,7 @@ export default function Robot({ className = "" }: { className?: string }) {
         />
       </motion.div>
 
-      {/* glow rings round the head and the neck */}
+      {/* glow ring around the head */}
       <motion.span
         aria-hidden
         className="pointer-events-none absolute rounded-[50%] border-[3px] border-iris shadow-[0_0_18px_4px_rgb(85_122_147/0.55),inset_0_0_14px_rgb(85_122_147/0.45)]"
@@ -73,15 +73,6 @@ export default function Robot({ className = "" }: { className?: string }) {
         animate={{ opacity: open ? 1 : 0, scale: open ? 1 : 1.15 }}
         transition={{ duration: 0.5, ease }}
       />
-      <motion.span
-        aria-hidden
-        className="pointer-events-none absolute h-[3%] rounded-[50%] border-[3px] border-iris shadow-[0_0_16px_3px_rgb(85_122_147/0.5)]"
-        style={{ left: pct(HEAD.cx - 0.1), width: pct(0.2), top: pct(HEAD.cy + HEAD.ry + 0.01) }}
-        initial={false}
-        animate={{ opacity: open ? 1 : 0, scaleX: open ? 1 : 0.4 }}
-        transition={{ duration: 0.5, delay: 0.1, ease }}
-      />
-
       {/* hover / tap target over the helmet */}
       <button
         type="button"
