@@ -2,6 +2,10 @@
 
 Personal portfolio built with Next.js 16 (App Router), Tailwind CSS 4 and Framer Motion, with **Aira**, an AI chat assistant that answers visitors' questions about Ayesha's work.
 
+## Preview
+
+![Ayesha Ramzan portfolio homepage on desktop and mobile](docs/images/project-preview.jpg)
+
 ## Getting started
 
 ```bash
