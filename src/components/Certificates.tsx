@@ -39,19 +39,29 @@ export default function Certificates() {
   const [filter, setFilter] = useState("All");
   const [i, setI] = useState(0);
   const [thrown, setThrown] = useState<{ key: string; dir: number } | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copyResult, setCopyResult] = useState<{ id: string; copied: boolean } | null>(null);
 
   const list = certificates.filter((c) => filter === "All" || c.platform === filter);
   if (!certificates.length) return null;
   const idx = ((i % list.length) + list.length) % list.length;
   const c = list[idx];
   const used = usedIn(c);
+  const copyStatus = copyResult && copyResult.id === c.credentialId ? copyResult : null;
+
+  async function copyCredential(id: string) {
+    try {
+      await navigator.clipboard.writeText(id);
+      setCopyResult({ id, copied: true });
+    } catch {
+      setCopyResult({ id, copied: false });
+    }
+  }
 
   const go = (d: number) => {
     sfx("whoosh");
     setThrown({ key: list[idx].title, dir: d });
     setI((n) => n + d);
-    setCopied(false);
+    setCopyResult(null);
   };
   const onDragEnd = (_: unknown, info: PanInfo) => {
     if (Math.abs(info.offset.x) > 80 || Math.abs(info.velocity.x) > 500) go(info.offset.x < 0 ? 1 : -1);
@@ -93,6 +103,7 @@ export default function Certificates() {
               onClick={() => {
                 setFilter(p);
                 setI(0);
+                setCopyResult(null);
                 sfx("click");
               }}
               className={`chip !px-3.5 !py-1.5 transition ${filter === p ? "pill-on" : "hover:text-ink"}`}
@@ -162,7 +173,10 @@ export default function Certificates() {
                   <button
                     key={x.title}
                     aria-label={`${String(k + 1).padStart(2, "0")} — ${x.title}`}
-                    onClick={() => setI(k)}
+                    onClick={() => {
+                      setI(k);
+                      setCopyResult(null);
+                    }}
                     className="group flex h-11 flex-1 items-center"
                   >
                     <span className={`h-[3px] w-full rounded-full transition ${k === idx ? "bg-iris" : "bg-line-2 group-hover:bg-muted"}`} />
@@ -196,15 +210,13 @@ export default function Certificates() {
                   <div className="mt-2 flex gap-2">
                     <code className="flex-1 truncate rounded-lg border border-line bg-bg px-3 py-2.5 font-mono text-xs">{c.credentialId}</code>
                     <button
-                      onClick={() => {
-                        navigator.clipboard?.writeText(c.credentialId!);
-                        setCopied(true);
-                      }}
+                      onClick={() => copyCredential(c.credentialId!)}
                       className="chip !rounded-lg !px-3"
                     >
-                      {copied ? <Check className="h-3 w-3 text-iris" /> : <Copy className="h-3 w-3" />} {copied ? "Copied" : "Copy"}
+                      {copyStatus?.copied ? <Check className="h-3 w-3 text-iris" /> : <Copy className="h-3 w-3" />} {copyStatus?.copied ? "Copied" : "Copy"}
                     </button>
                   </div>
+                  {copyStatus && <p role="status" className="mt-2 text-xs text-muted">{copyStatus.copied ? "Credential ID copied" : "Could not copy credential ID"}</p>}
                 </div>
               )}
 

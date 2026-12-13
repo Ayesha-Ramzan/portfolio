@@ -21,7 +21,8 @@ const skillRules: Record<string, (p: Project) => boolean> = {
 /** Projects that use (or show off) a skill, favourites first. */
 export function projectsForSkill(skill: string): Project[] {
   const k = norm(skill);
-  const rule = skillRules[k];
+  if (!k) return [];
+  const rule = Object.hasOwn(skillRules, k) ? skillRules[k] : undefined;
   return projectsInOrder.filter((p) =>
     rule ? rule(p) : p.stack.some((s) => norm(s).startsWith(k) || k.startsWith(norm(s))) || new RegExp(`\\b${skill.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(text(p)),
   );
@@ -38,7 +39,6 @@ const serviceRules: Record<string, (p: Project) => boolean> = {
 };
 
 export function projectsForService(title: string): Project[] {
-  const rule = serviceRules[title];
-  return rule ? projectsInOrder.filter(rule) : [];
+  return Object.hasOwn(serviceRules, title) ? projectsInOrder.filter(serviceRules[title]) : [];
 }
 

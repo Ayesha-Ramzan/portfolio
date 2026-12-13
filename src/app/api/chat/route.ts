@@ -1,52 +1,39 @@
 import { GoogleGenAI } from "@google/genai";
+import { createChatRateLimiter, readChatRequest } from "@/lib/chat";
 import { buildSystemPrompt, fallbackAnswer } from "@/lib/knowledge";
 
-type Msg = { role: "user" | "assistant"; text: string };
+const retryAfter = createChatRateLimiter();
 
-const MAX_MESSAGES = 12;
-const MAX_CHARS = 600;
-const WINDOW_MS = 60_000;
-const MAX_PER_WINDOW = 12;
-const hits = new Map<string, number[]>();
-
-function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > MAX_PER_WINDOW;
-}
-
-function textStream(text: string) {
-  return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+function chatResponse(body: BodyInit, status = 200, headers?: Record<string, string>) {
+  return new Response(body, {
+    status,
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", ...headers },
+  });
 }
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (rateLimited(ip)) return textStream("You're sending messages quickly. Please wait a minute and try again.");
-
-  let messages: Msg[];
-  try {
-    const body = await req.json();
-    messages = (Array.isArray(body?.messages) ? body.messages : [])
-      .filter((m: Msg) => (m?.role === "user" || m?.role === "assistant") && typeof m.text === "string")
-      .slice(-MAX_MESSAGES)
-      .map((m: Msg) => ({ role: m.role, text: m.text.slice(0, MAX_CHARS) }));
-  } catch {
-    return new Response("Bad request", { status: 400 });
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  const wait = retryAfter(ip);
+  if (wait) {
+    return chatResponse("You're sending messages quickly. Please wait a minute and try again.", 429, {
+      "Retry-After": String(wait),
+    });
   }
-  const last = messages.at(-1);
-  if (!last || last.role !== "user") return new Response("Bad request", { status: 400 });
 
-  if (!process.env.GEMINI_API_KEY) return textStream(fallbackAnswer(last.text));
+  const messages = await readChatRequest(req);
+  if (messages === 413) return chatResponse("Request too large", 413);
+  if (messages === 400) return chatResponse("Bad request", 400);
+  const last = messages.at(-1)!;
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return chatResponse(fallbackAnswer(last.text));
 
   const transcript = messages
     .map((m) => `${m.role === "user" ? "Visitor" : "Aira"}: ${m.text}`)
     .join("\n");
 
   try {
-    const ai = new GoogleGenAI({});
+    const ai = new GoogleGenAI({ apiKey });
     const stream = await ai.interactions.create({
       model: process.env.GEMINI_MODEL || "gemini-3.8-flash",
       system_instruction: buildSystemPrompt(),
@@ -54,29 +41,40 @@ export async function POST(req: Request) {
       generation_config: { temperature: 0.5, max_output_tokens: 500 },
       store: false,
       stream: true,
-    });
+    }, { signal: req.signal });
 
     const encoder = new TextEncoder();
-    const body = new ReadableStream<Uint8Array>({
-      async start(controller) {
-        let sent = false;
-        try {
-          for await (const event of stream) {
-            if (event.event_type === "step.delta" && event.delta.type === "text") {
-              sent = true;
-              controller.enqueue(encoder.encode(event.delta.text));
-            }
-          }
-        } catch (err) {
-          console.error("[chat] stream error", err);
+    async function* reply() {
+      let sent = false;
+      try {
+        for await (const event of stream) {
+          if (event.event_type !== "step.delta" || event.delta.type !== "text") continue;
+          const text = event.delta.text;
+          if (!sent && !text.trim()) continue;
+          sent = true;
+          yield text;
         }
-        if (!sent) controller.enqueue(encoder.encode(fallbackAnswer(last.text)));
-        controller.close();
+      } catch (err) {
+        if (req.signal.aborted) return;
+        console.error("[chat] stream error", err);
+      }
+      if (!sent) yield fallbackAnswer(last.text);
+    }
+
+    const chunks = reply();
+    const body = new ReadableStream<Uint8Array>({
+      async pull(controller) {
+        const { value, done } = await chunks.next();
+        if (done) controller.close();
+        else controller.enqueue(encoder.encode(value));
+      },
+      async cancel() {
+        await chunks.return(undefined);
       },
     });
-    return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+    return chatResponse(body);
   } catch (err) {
-    console.error("[chat] gemini error", err);
-    return textStream(fallbackAnswer(last.text));
+    if (!req.signal.aborted) console.error("[chat] gemini error", err);
+    return chatResponse(fallbackAnswer(last.text));
   }
 }

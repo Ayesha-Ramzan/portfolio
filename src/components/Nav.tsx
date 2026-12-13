@@ -38,7 +38,7 @@ export function Roll({ children, className = "" }: { children: string; className
   return (
     <span className={`relative inline-block overflow-hidden align-bottom ${className}`}>
       <span className="block transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-full">{children}</span>
-      <span className="absolute left-0 top-full block text-iris transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-full">
+      <span aria-hidden="true" className="absolute left-0 top-full block text-iris transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-full">
         {children}
       </span>
     </span>

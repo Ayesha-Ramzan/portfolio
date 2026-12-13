@@ -55,15 +55,38 @@ const WhatsappIcon = ({ className }: { className?: string }) => <BrandMark brand
 const field = "w-full rounded-xl border border-line bg-bg px-4 pb-2.5 pt-6 text-sm outline-none transition focus:border-iris";
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"copied" | "failed" | null>(null);
   const [budget, setBudget] = useState(budgets[4]);
+  const [formError, setFormError] = useState("");
+
+  useEffect(() => {
+    if (copyStatus !== "copied") return;
+    const timeout = window.setTimeout(() => setCopyStatus(null), 1800);
+    return () => window.clearTimeout(timeout);
+  }, [copyStatus]);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
+  }
 
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const reason = String(f.get("reason") || reasons[0]);
-    const body = [`Name: ${f.get("name")}`, `Email: ${f.get("email")}`, `Reason: ${reason}`, `Budget: ${budget}`, "", String(f.get("message"))].join("\n");
-    const subject = String(f.get("subject") || `New project: ${reason}`);
+    const name = String(f.get("name") ?? "").trim();
+    const message = String(f.get("message") ?? "").trim();
+    if (!name || !message) {
+      setFormError("Enter your name and a message.");
+      return;
+    }
+    setFormError("");
+    const reason = String(f.get("reason") || "General inquiry");
+    const body = [`Name: ${name}`, `Email: ${f.get("email")}`, `Reason: ${reason}`, `Budget: ${budget}`, "", message].join("\n");
+    const subject = String(f.get("subject") ?? "").trim() || `New project: ${reason}`;
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
@@ -95,19 +118,19 @@ export default function Contact() {
               <a href={href} target={copy ? undefined : "_blank"} rel="noreferrer" className="min-w-0 flex-1">
                 <span className="eyebrow block !text-[0.55rem]">{label}</span>
                 <span className="block truncate font-medium transition group-hover:text-iris">{value}</span>
-                <span className="block truncate text-xs text-muted">{note}</span>
+                <span className="block truncate text-xs text-muted">
+                  {copy && copyStatus ? (
+                    <span role="status">{copyStatus === "copied" ? "Email copied" : "Could not copy email"}</span>
+                  ) : note}
+                </span>
               </a>
               {copy ? (
                 <button
                   aria-label="Copy email"
-                  onClick={() => {
-                    navigator.clipboard?.writeText(profile.email);
-                    setCopied(true);
-                    setTimeout(() => setCopied(false), 1800);
-                  }}
+                  onClick={copyEmail}
                   className="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition hover:text-iris"
                 >
-                  {copied ? <Check className="h-4 w-4 text-iris" /> : <Copy className="h-4 w-4" />}
+                  {copyStatus === "copied" ? <Check className="h-4 w-4 text-iris" /> : <Copy className="h-4 w-4" />}
                 </button>
               ) : (
                 <ArrowUpRight className="h-4 w-4 text-muted transition group-hover:rotate-45 group-hover:text-iris" />
@@ -133,7 +156,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <form onSubmit={submit} className="relative space-y-3 overflow-hidden rounded-3xl border border-line-2 bg-surface p-5 sm:p-7">
+          <form onSubmit={submit} onInput={() => formError && setFormError("")} className="relative space-y-3 overflow-hidden rounded-3xl border border-line-2 bg-surface p-5 sm:p-7">
             <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-iris/10 blur-3xl" />
             <div className="relative grid gap-3 sm:grid-cols-2">
               <Field name="name" label="Your name" required />
@@ -174,6 +197,7 @@ export default function Contact() {
                 ))}
               </div>
             </fieldset>
+            {formError && <p role="alert" className="text-sm font-medium text-ink">{formError}</p>}
             <div className="relative flex flex-wrap items-center justify-between gap-3 pt-2">
               <p className="text-xs text-muted">Opens your email app with everything filled in. Nothing is stored on this site.</p>
               <button type="submit" className="btn-go group px-6 py-3">
