@@ -3,7 +3,8 @@
 import { AnimatePresence, motion, useInView, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Check, MapPin } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { experience } from "@/data/profile";
+import Image from "next/image";
+import { experience, projects } from "@/data/profile";
 import { SectionHead } from "./ui";
 
 const job = experience[0];
@@ -184,8 +185,8 @@ function Step({ s, i, onActive }: { s: (typeof steps)[number]; i: number; onActi
       <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em]" style={{ color: s.color }}>
         {s.tag}
       </p>
-      <h3 className={`mt-3 font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold tracking-tight transition-opacity duration-500 ${inView ? "" : "opacity-40"}`}>{s.title}</h3>
-      <p className={`mt-3 max-w-md text-muted transition-opacity duration-500 ${inView ? "" : "opacity-50"}`}>{s.text}</p>
+      <h3 className={`mt-3 font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold tracking-tight transition-opacity duration-500 ${inView ? "" : "opacity-70"}`}>{s.title}</h3>
+      <p className={`mt-3 max-w-md text-muted transition-opacity duration-500 ${inView ? "" : "opacity-80"}`}>{s.text}</p>
       <div className="mt-6 overflow-hidden rounded-xl border border-line lg:hidden">
         <div className="aspect-[5/3] bg-bg">
           <Screen k={s.key} />
@@ -194,6 +195,8 @@ function Step({ s, i, onActive }: { s: (typeof steps)[number]; i: number; onActi
     </div>
   );
 }
+
+const calendar = projects.find((p) => p.slug === "motion-calendar");
 
 export default function Experience() {
   const [active, setActive] = useState(0);
@@ -226,6 +229,22 @@ export default function Experience() {
           </a>
         )}
       </div>
+
+      {calendar && (
+        <div className="card mt-4 grid items-center gap-6 p-4 sm:grid-cols-[16rem_1fr_auto] sm:p-5">
+          <span className="relative block aspect-[16/10] overflow-hidden rounded-xl bg-raise">
+            <Image src={calendar.image!} alt={`${calendar.name} screenshot`} fill sizes="16rem" className="object-contain" />
+          </span>
+          <div>
+            <p className="font-mono text-[0.55rem] uppercase tracking-widest text-muted">Also at {job.company}</p>
+            <p className="mt-1 font-display text-2xl font-semibold">{calendar.name}</p>
+            <p className="mt-2 max-w-xl text-sm text-muted">{calendar.blurb}</p>
+          </div>
+          <a href={calendar.live} target="_blank" rel="noreferrer" className="justify-self-start rounded-full border border-iris/50 px-4 py-2 font-mono text-[0.6rem] uppercase tracking-wider text-iris transition hover:bg-iris/10">
+            See it live <ArrowUpRight className="inline h-3 w-3" />
+          </a>
+        </div>
+      )}
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.15fr]">
         <div ref={line} className="relative">

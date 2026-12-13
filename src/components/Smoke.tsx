@@ -11,18 +11,18 @@ import { useEffect, useRef } from "react";
 const SIM = 96; // velocity grid (short side)
 const DYE = 448; // colour grid (short side)
 const PRESSURE_STEPS = 12;
-const CURL = 22; // how strongly it swirls
+const CURL = 28; // how strongly it swirls
 const VEL_FADE = 0.35;
-const DYE_FADE = 0.75;
-const RADIUS = 0.0022;
+const DYE_FADE = 0.55;
+const RADIUS = 0.0024;
 const FORCE = 3200;
 
-// steel and sand tints from the Nordic Calm palette: kept light so it reads as mist, not paint
+// steel and sand tints from the Nordic Calm palette: deeper on white so the swirls have shape
 const PALETTE: [number, number, number][] = [
-  [0.6, 0.73, 0.82], // steel
-  [0.85, 0.77, 0.66], // sand
-  [0.72, 0.8, 0.86], // mist
-  [0.9, 0.85, 0.78], // warm sand
+  [0.25, 0.47, 0.63], // steel
+  [0.76, 0.6, 0.38], // sand
+  [0.37, 0.6, 0.74], // sky steel
+  [0.66, 0.49, 0.3], // deep sand
 ];
 
 const VERT = `#version 300 es
@@ -314,8 +314,8 @@ export default function Smoke() {
       const dark = document.documentElement.dataset.theme !== "light";
       const u = prep(P.display, dye!);
       bind(u.uTexture, dye!.read);
-      gl.uniform1f(u.strength, dark ? 1.8 : 2.1);
-      gl.uniform1f(u.maxAlpha, dark ? 0.34 : 0.55);
+      gl.uniform1f(u.strength, dark ? 2.2 : 2.6);
+      gl.uniform1f(u.maxAlpha, dark ? 0.5 : 0.72);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
@@ -330,7 +330,7 @@ export default function Smoke() {
       hue = (hue + 0.015) % PALETTE.length;
       const i = Math.floor(hue), f = hue - i;
       const a = PALETTE[i], b = PALETTE[(i + 1) % PALETTE.length];
-      const k = 0.055;
+      const k = 0.075;
       return [(a[0] + (b[0] - a[0]) * f) * k, (a[1] + (b[1] - a[1]) * f) * k, (a[2] + (b[2] - a[2]) * f) * k];
     };
     const pending: [number, number, number, number][] = [];

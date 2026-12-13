@@ -20,7 +20,7 @@ const keywords: Record<string, string> = {
 };
 
 function Word({ w, range, progress }: { w: string; range: [number, number]; progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, range, [0.18, 1]);
+  const opacity = useTransform(progress, range, [0.45, 1]);
   const key = w.toLowerCase().replace(/[^a-z.]/g, "").replace(/\.$/, "");
   return (
     <motion.span style={{ opacity }} className={keywords[key] ?? ""}>
@@ -75,7 +75,7 @@ export default function About() {
 
         <div>
           <Reveal>
-            <p className="eyebrow-head mb-5">
+            <p className="eyebrow-head section-tag mb-5">
               <span className="text-iris">{meta.index}</span> — {meta.label}
             </p>
             <h2 className="font-display text-[clamp(2.6rem,6.5vw,5.2rem)] font-bold leading-[1.02] tracking-tight">

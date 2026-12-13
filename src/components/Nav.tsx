@@ -12,6 +12,12 @@ import { setSound, setTheme, sfx, useSound, useTheme } from "@/lib/prefs";
 import { sections } from "@/lib/sections";
 import BrandMark from "./BrandMark";
 
+// set by the Home button and the logo: the home page should then open on its first screen
+let openAtTop = false;
+const goHome = () => {
+  openAtTop = true;
+};
+
 export function Logo({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
@@ -199,6 +205,13 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const path = usePathname();
 
+  // Next can leave the home page scrolled to its end after coming from another page, so reset it here
+  useEffect(() => {
+    if (path !== "/" || !openAtTop) return;
+    openAtTop = false;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [path]);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
@@ -224,6 +237,7 @@ export default function Nav() {
           {path !== "/" && (
             <Link
               href="/"
+              onClick={goHome}
               aria-label="Back to the home page"
               data-cursor-label="Home"
               className="group flex w-fit items-center gap-2.5 rounded-full border border-line-2 bg-surface/80 p-1 transition hover:border-iris/60 sm:pr-4"
@@ -235,7 +249,7 @@ export default function Nav() {
             </Link>
           )}
         </div>
-        <Link href="/#top" className="group flex items-center gap-2.5 sm:absolute sm:left-1/2 sm:-translate-x-1/2" data-cursor-label="Home">
+        <Link href="/" onClick={goHome} className="group flex items-center gap-2.5 sm:absolute sm:left-1/2 sm:-translate-x-1/2" data-cursor-label="Home">
           <Logo />
           <span className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.3em]">
             <Roll>{profile.name}</Roll>

@@ -69,7 +69,7 @@ export default function Contact() {
 
   const channels = [
     { label: "New project", value: profile.email, note: "Quotes, scopes and collaborations", href: `mailto:${profile.email}`, Icon: Mail, copy: true },
-    { label: "LinkedIn", value: "ayesha-ramzan-ai", note: "Experience and certificates", href: profile.socials.linkedin, Icon: LinkedinIcon },
+    { label: "LinkedIn", value: "ayshramzan", note: "Experience and certificates", href: profile.socials.linkedin, Icon: LinkedinIcon },
     { label: "GitHub", value: "Ayesha-Ramzan", note: "Open-source projects and tools", href: profile.socials.github, Icon: GithubIcon },
     ...(profile.phone ? [{ label: "Phone", value: profile.phone, note: "Mon–Sat · 10:00–20:00 PKT", href: `tel:${profile.phone.replace(/\s/g, "")}`, Icon: Phone }] : []),
     ...(profile.whatsapp ? [{ label: "WhatsApp", value: "Message directly", note: "Quickest for short questions", href: `https://wa.me/${profile.whatsapp}`, Icon: WhatsappIcon }] : []),

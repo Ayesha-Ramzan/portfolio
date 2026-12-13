@@ -13,17 +13,26 @@ export const profileGroups: LinkGroup[] = [
       { brand: "linkedin", label: "LinkedIn", url: profile.socials.linkedin },
       { brand: "github", label: "GitHub", url: profile.socials.github },
       { brand: "huggingface", label: "Hugging Face", url: "" },
-      { brand: "kaggle", label: "Kaggle", url: "" },
-      { brand: "credly", label: "Credly", url: "" },
-      { brand: "peerlist", label: "Peerlist", url: "" },
+      { brand: "kaggle", label: "Kaggle", url: profile.socials.kaggle },
+      { brand: "credly", label: "Credly", url: profile.socials.credly },
+      { brand: "peerlist", label: "Peerlist", url: profile.socials.peerlist },
+    ],
+  },
+  {
+    title: "Portfolio",
+    note: "Design work and all links in one place.",
+    links: [
+      { brand: "behance", label: "Behance", url: profile.socials.behance },
+      { brand: "aboutdotme", label: "about.me", url: profile.socials.aboutme },
+      { brand: "linktree", label: "Linktree", url: profile.socials.linktree },
     ],
   },
   {
     title: "Coding",
     note: "Problem solving and practice.",
     links: [
-      { brand: "leetcode", label: "LeetCode", url: "" },
-      { brand: "hackerrank", label: "HackerRank", url: "" },
+      { brand: "leetcode", label: "LeetCode", url: profile.socials.leetcode },
+      { brand: "hackerrank", label: "HackerRank", url: profile.socials.hackerrank },
       { brand: "stackoverflow", label: "Stack Overflow", url: "" },
     ],
   },
@@ -45,6 +54,8 @@ export const profileGroups: LinkGroup[] = [
       { brand: "facebook", label: "Facebook", url: profile.socials.facebook },
       { brand: "discord", label: "Discord", url: profile.socials.discord },
       { brand: "reddit", label: "Reddit", url: profile.socials.reddit },
+      { brand: "bluesky", label: "Bluesky", url: profile.socials.bluesky },
+      { brand: "pinterest", label: "Pinterest", url: profile.socials.pinterest },
       { brand: "youtube", label: "YouTube", url: "" },
       { brand: "tiktok", label: "TikTok", url: "" },
       { brand: "threads", label: "Threads", url: "" },
@@ -58,7 +69,6 @@ export const marketplaces: ProfileLink[] = [
   { brand: "upwork", label: "Upwork", note: "Hourly & fixed", url: "" },
   { brand: "freelancer", label: "Freelancer", note: "Projects & contests", url: "" },
   { brand: "toptal", label: "Toptal", note: "Vetted talent", url: "" },
-  { brand: "peerlist", label: "Peerlist", note: "Profile & projects", url: "" },
   { brand: "producthunt", label: "Product Hunt", note: "Launched products", url: "" },
 ];
 

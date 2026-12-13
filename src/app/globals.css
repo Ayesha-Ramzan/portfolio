@@ -10,7 +10,7 @@
   --raise: #323d49;
   --ink: #f2f4f3;
   --muted: #a9b4bf;
-  --faint: #66727e;
+  --faint: #7d8995;
   --line: rgb(242 244 243 / 0.09);
   --line-2: rgb(242 244 243 / 0.17);
   --iris: #8fb3cb; /* steel, lifted for dark */
@@ -41,11 +41,11 @@
   --surface: #f2f4f3;
   --raise: #e9edec;
   --ink: #2b3540;
-  --muted: #5e6b77;
-  --faint: #a4adb5;
-  --line: rgb(43 53 64 / 0.1);
+  --muted: #4a5662;
+  --faint: #7b8691;
+  --line: rgb(43 53 64 / 0.13);
   --line-2: rgb(43 53 64 / 0.2);
-  --iris: #557a93;
+  --iris: #3f6c8b;
   --iris-soft: rgb(85 122 147 / 0.12);
   --azure: #8a6c44; /* sand, deepened so it reads as text */
   --sand: #d8c3a5;
@@ -132,11 +132,23 @@ body {
   /* section label above each heading ("02 — EDUCATION"): heavier and darker so it reads clearly */
   .eyebrow-head {
     font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.8rem;
-    font-weight: 700;
+    font-size: 0.95rem;
+    font-weight: 800;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--ink);
+  }
+  /* the numbered label that opens a section: a solid tag, so sections read apart at a glance */
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--line-2);
+    border-left: 5px solid var(--iris);
+    border-radius: 0.6rem;
+    background: var(--surface);
+    padding: 0.55rem 1rem;
+    font-size: 1.05rem;
   }
   .eyebrow {
     font-family: var(--font-mono), ui-monospace, monospace;
@@ -149,6 +161,12 @@ body {
     background: linear-gradient(180deg, var(--ghost), transparent 140%);
     border: 1px solid var(--line);
     border-radius: 1.1rem;
+    box-shadow: 0 14px 34px -26px var(--shadow);
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+.card:hover {
+    border-color: color-mix(in srgb, var(--iris) 45%, transparent);
+    box-shadow: 0 20px 40px -24px var(--shadow);
   }
   .panel {
     background: color-mix(in srgb, var(--surface) 84%, transparent);

@@ -21,12 +21,22 @@ export const profile = {
   learning: ["Multi-agent systems", "LLM evaluation", "CI/CD"],
   socials: {
     github: "https://github.com/Ayesha-Ramzan",
-    linkedin: "https://www.linkedin.com/in/ayesha-ramzan-ai/",
-    x: "https://x.com/ayesha5044",
-    instagram: "https://www.instagram.com/ayesh_ramzan786/",
-    discord: "https://discord.com/channels/1571927459807502346/1571929143208185916",
+    linkedin: "https://www.linkedin.com/in/ayshramzan/",
+    x: "https://x.com/ayeshramzan",
+    instagram: "https://www.instagram.com/ayshramzan/",
+    facebook: "https://www.facebook.com/ayshramzan",
     reddit: "https://www.reddit.com/user/ExpertAcrobatic1582/",
-    facebook: "https://www.facebook.com/people/AI-Yesha/pfbid02BV1wSxFjYRrLskmFwbQNG73hpmm4xTvjHymtCZyyy8QNDsV7nrQ33XX33j785wvwl/",
+    discord: "https://discord.com/channels/1571927459807502346/1571929143208185916",
+    bluesky: "https://bsky.app/profile/ayshramzan.bsky.social",
+    behance: "https://www.behance.net/ayshramzan",
+    pinterest: "https://www.pinterest.com/ayshramzan/",
+    peerlist: "https://peerlist.io/ayshramzan",
+    leetcode: "https://leetcode.com/u/ayshramzan/",
+    hackerrank: "https://www.hackerrank.com/profile/ayshramzan",
+    kaggle: "https://www.kaggle.com/ayeshramzan",
+    credly: "https://www.credly.com/users/ayshramzan",
+    aboutme: "https://about.me/ayesharamzan",
+    linktree: "https://linktr.ee/ayshramzan",
   },
   story: [
     "I'm Ayesha, an AI engineer and full-stack developer from Lahore. I don't just write code: I build products people actually use.",
@@ -59,6 +69,7 @@ export const experience: Experience[] = [
     points: [
       "Built GPS-geofenced clock-in, building/floor/task selection, a tasks workspace and the Review & Clock Out flow.",
       "Shipped the employee app in English and Punjabi, so crews use it in their own language.",
+      "Work on Motion Calendar, the company's scheduling app that fits tasks into the free time around meetings and re-plans when the day changes.",
       "Work inside a shared Next.js + Fastify codebase, covered by integration and end-to-end tests.",
     ],
     stack: ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "Playwright"],
@@ -176,6 +187,7 @@ export const projects: Project[] = [
     blurb:
       "Privacy-first, multi-tenant FastAPI backend where organisations create, version and activate AI skills, with tenant isolation at the database layer.",
     stack: ["FastAPI", "PostgreSQL", "Docker", "pytest"],
+    image: "/projects/jarvis-ai-coo.webp",
     code: gh("Jarvis-AI-COO"),
     highlights: ["66 passing tests", "Strict tenant isolation", "Dockerised"],
   },
@@ -201,6 +213,7 @@ export const projects: Project[] = [
     blurb:
       "Privacy-first wake-word assistant that controls apps, media, files, mail and WhatsApp by voice.",
     stack: ["Python", "Speech", "TTS"],
+    image: "/projects/jarvis-voice.webp",
     live: "https://j-a-r-v-i-s-ai-voice-assistant.vercel.app",
     code: gh("J.A.R.V.I.S.-AI-Voice-Assistant"),
   },
@@ -213,6 +226,7 @@ export const projects: Project[] = [
     blurb:
       "A WhatsApp auto-reply bot that answers in my own voice, with per-chat memory and human-like typing delays. Works with any LLM.",
     stack: ["Node.js", "Baileys", "SQLite", "LLM"],
+    image: "/projects/replies-like-me.webp",
     code: gh("wa-auto-reply-bot"),
   },
   {
@@ -256,6 +270,7 @@ export const projects: Project[] = [
     blurb:
       "Local-first assistant that turns a rough idea into a clear prompt, researches the web with sources and compares models side by side using free models.",
     stack: ["Python", "JavaScript", "OpenRouter"],
+    image: "/projects/prompt-pilot.webp",
     code: gh("Prompt-Pilot"),
   },
   {
@@ -267,17 +282,8 @@ export const projects: Project[] = [
     blurb:
       "Upload a bill, rent agreement or bank statement and get it explained in simple Urdu, with charge checks and due-date reminders.",
     stack: ["Python", "Vision LLM", "OCR", "Paperless-ngx"],
+    image: "/projects/kaghaz-ai.webp",
     status: "In development",
-  },
-  {
-    slug: "agentflow",
-    name: "agentflow",
-    kind: "Multi-agent workflow",
-    category: "Developer Tools",
-    year: "2026",
-    blurb:
-      "An orchestrator session leads several module agents, each in its own git worktree, with ownership rules and hooks so they never collide.",
-    stack: ["Python", "Git", "GitHub", "AI agents"],
   },
   {
     slug: "shipwise",
@@ -288,6 +294,7 @@ export const projects: Project[] = [
     blurb:
       "Ship with proof, not hope: a single-binary toolkit that finds and fixes bugs and security problems and proves every fix with tests.",
     stack: ["Go", "MCP", "CLI"],
+    image: "/projects/shipwise.webp",
     status: "In development",
   },
   {
@@ -306,6 +313,7 @@ export const projects: Project[] = [
   {
     slug: "motion-calendar",
     name: "Motion Calendar",
+    status: "Company",
     kind: "Smart scheduling app",
     category: "Web Apps",
     year: "2026",
@@ -313,7 +321,7 @@ export const projects: Project[] = [
       "A calendar that plans your day for you: it fits tasks into the free time around your meetings and re-plans automatically when things change.",
     stack: ["Web app", "Scheduling", "Auth"],
     image: "/projects/motion-calendar.webp",
-    live: "https://generous-lightsalmon-frog-20.hostingersite.com/",
+    live: "https://generous-lightsalmon-frog-20.hostingersite.com/calendar",
     highlights: [
       "Fits tasks into the free time around your meetings",
       "Re-plans on its own when your day shifts",
@@ -362,15 +370,17 @@ export const projects: Project[] = [
     video: "/projects/mealio.mp4",
   },
   {
-    slug: "rabia-portfolio",
-    name: "Rabia Kanwal Portfolio",
-    kind: "Portfolio website",
-    category: "Client Work",
+    slug: "bgtube",
+    name: "BGTube",
+    kind: "Android app",
+    category: "Web Apps",
     year: "2026",
-    blurb:
-      "Portfolio for a physics researcher and educator: education, research, publications and a filterable certificate gallery.",
-    stack: ["HTML", "CSS", "JavaScript"],
-    live: "https://rabiakanwal.vercel.app",
+    blurb: "A background player for Android: YouTube links and your own media keep playing with the screen off, in video or audio-only mode.",
+    stack: ["Kotlin", "Android"],
+    image: "/projects/bgtube.webp",
+    live: "https://bgtube.vercel.app",
+    code: gh("bgtube"),
+    featured: true,
   },
   {
     slug: "habit-tracker",
@@ -418,6 +428,7 @@ export const projects: Project[] = [
     year: "2026",
     blurb: "A cute Electron tray companion that walks onto your screen and reminds you to drink water.",
     stack: ["Electron", "JavaScript"],
+    image: "/projects/water-reminder.webp",
     code: gh("water-reminder"),
   },
   {
@@ -447,7 +458,7 @@ export const projects: Project[] = [
 ];
 
 /** Order of the projects on the home page and at the top of /projects: her favourites first. */
-export const showcase = ["vozlens", "agent-theatre", "kraveil", "dar-ul-falah", "mehfil", "whatsapp-order-bot", "motion-calendar", "recolora", "alvis", "codestead", "mediamate", "axon", "gtos"];
+export const showcase = ["vozlens", "agent-theatre", "kraveil", "bgtube", "dar-ul-falah", "mehfil", "whatsapp-order-bot", "motion-calendar", "recolora", "alvis", "codestead", "mediamate", "axon", "gtos"];
 
 export const projectsInOrder = [
   ...showcase.map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean),

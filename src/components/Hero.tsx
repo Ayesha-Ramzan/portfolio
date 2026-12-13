@@ -49,7 +49,7 @@ function Pitch() {
       <p className="mt-5 text-lg leading-relaxed text-muted">{profile.intro}</p>
       <div className="mt-8 flex flex-col items-start gap-3">
         <a
-          href="#contact"
+          href="/contact"
           data-cursor-label="Let's talk"
           className="group inline-flex items-center gap-4 rounded-full bg-cta py-2 pl-6 pr-2 font-semibold text-cta-ink shadow-[0_12px_30px_-14px_rgb(43_53_64/0.45)] transition hover:-translate-y-0.5"
         >

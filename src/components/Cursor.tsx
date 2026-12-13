@@ -24,12 +24,14 @@ export default function Cursor() {
     const move = (e: PointerEvent) => {
       x = e.clientX;
       y = e.clientY;
+      // first move: appear at the pointer instead of flying in from the corner
+      if (bx === -100) { bx = lx = x; by = ly = y; }
       setOn(true);
       if (!raf) raf = requestAnimationFrame(loop);
       check(e.target);
     };
     const check = (el: EventTarget | null) => {
-      const t = ((el as Element | null)?.closest?.("a, button, [role=button], [role=tab], [data-cursor], input, textarea, select, label, summary") ?? null) as Element | null;
+      const t = ((el as Element | null)?.closest?.("a, button, [role=button], [role=tab], [data-cursor], [data-cursor-label], input, textarea, select, label, summary") ?? null) as Element | null;
       if (t !== target) {
         target = t;
         const field = !!t && t.matches("input, textarea, select");
@@ -63,7 +65,7 @@ export default function Cursor() {
     // blink every few seconds (timer + direct style, so nothing animates between blinks)
     let shut = 0;
     const blink = window.setInterval(() => {
-      const kids = eyes.current?.querySelectorAll<HTMLElement>("span span");
+      const kids = eyes.current?.querySelectorAll<HTMLElement>("span");
       if (!kids?.length || document.hidden) return;
       kids.forEach((k) => (k.style.transform = "scaleY(0.15)"));
       shut = window.setTimeout(() => kids.forEach((k) => (k.style.transform = "")), 130);
@@ -92,7 +94,7 @@ export default function Cursor() {
     <div aria-hidden className={`pointer-events-none fixed inset-0 z-[200] transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}>
       <div ref={ball} className="absolute left-0 top-0 will-change-transform">
         <div
-          className="relative -translate-x-1/2 -translate-y-1/2 rounded-full transition-[width,height,transform] duration-150 ease-out"
+          className="relative rounded-full transition-[width,height,transform] duration-150 ease-out"
           style={{
             width: hover ? 44 : 26,
             height: hover ? 44 : 26,

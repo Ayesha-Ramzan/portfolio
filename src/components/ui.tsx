@@ -70,7 +70,7 @@ export function SectionHead({
   return (
     <Reveal className="mb-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
       <div className="max-w-3xl">
-        <p className="eyebrow-head mb-5">
+        <p className="eyebrow-head section-tag mb-5">
           <span className="text-iris">{index}</span> — {label}
         </p>
         <h2 className="font-display text-[clamp(2.6rem,6.5vw,5rem)] font-bold leading-[1.02] tracking-tight">

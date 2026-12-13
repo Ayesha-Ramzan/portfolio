@@ -208,7 +208,7 @@ export default function Projects() {
         deck="Every project with the stack it was built on and where to see it running — AI agents, developer tools, web apps and client work."
         aside={<span className="font-display text-[clamp(5rem,12vw,10rem)] font-bold leading-none text-ghost" style={{ WebkitTextStroke: "1px var(--line)" }}>{projects.length}</span>}
       />
-      <ProjectList list={projectsInOrder.slice(0, 8)} />
+      <ProjectList list={projectsInOrder.slice(0, 6)} />
       <div className="mt-10 flex justify-end">
         <Link href="/projects" className="group inline-flex items-center gap-4 rounded-full border border-line-2 py-2 pl-6 pr-2 font-semibold transition hover:border-iris">
           All {projects.length} projects

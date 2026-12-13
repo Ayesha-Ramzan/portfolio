@@ -69,7 +69,7 @@ function Pinned() {
                 <li key={x.title}>
                   <button onClick={() => jump(i)} className="flex w-full items-center gap-4 py-2 pl-5 text-left">
                     <span className={`font-mono text-[0.6rem] ${i === active ? "text-iris" : "text-faint"}`}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className={`font-display text-[clamp(1.1rem,2vw,1.7rem)] font-semibold tracking-tight transition-all duration-500 ${i === active ? "translate-x-1 text-ink" : "text-faint hover:text-muted"}`}>
+                    <span className={`font-display text-[clamp(1.1rem,2vw,1.7rem)] font-semibold tracking-tight transition-all duration-500 ${i === active ? "translate-x-1 text-ink" : "text-muted/80 hover:text-ink"}`}>
                       {x.title}
                     </span>
                   </button>
@@ -133,7 +133,7 @@ function Pinned() {
                     ))}
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <a href="#contact" className="btn-light px-4 py-2 font-mono text-[0.6rem] uppercase tracking-wider">
+                    <a href="/contact" className="btn-light px-4 py-2 font-mono text-[0.6rem] uppercase tracking-wider">
                       Start a project <ArrowRight className="h-3 w-3" />
                     </a>
                     <button onClick={() => window.dispatchEvent(new Event("open-aira"))} className="btn-ghost px-4 py-2 font-mono text-[0.6rem] uppercase tracking-wider">

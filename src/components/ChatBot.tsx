@@ -126,7 +126,7 @@ export default function ChatBot() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 2.4 }}
         data-cursor-label="Ask"
-        className={`panel group fixed bottom-5 right-4 z-[70] flex items-center rounded-full py-1.5 pl-1.5 transition-all duration-500 sm:bottom-6 sm:right-6 ${small ? "gap-0 pr-1.5 hover:gap-3 hover:pr-4" : "gap-3 pr-4"}`}
+        className={`panel group fixed bottom-5 right-4 z-[70] flex items-center rounded-full py-1.5 pl-1.5 transition-all duration-500 sm:bottom-6 sm:right-6 ${small ? "gap-0 pr-1.5 hover:gap-3 hover:pr-4" : "gap-3 pr-4 max-sm:gap-0 max-sm:pr-1.5"}`}
       >
         <span className="relative">
           {open ? (
@@ -138,7 +138,7 @@ export default function ChatBot() {
           )}
           <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-surface bg-iris" />
         </span>
-        <span className={`overflow-hidden text-left transition-all duration-500 ${small ? "max-w-0 opacity-0 group-hover:max-w-[14rem] group-hover:opacity-100" : "max-w-[14rem] opacity-100"}`}>
+        <span className={`overflow-hidden text-left transition-all duration-500 max-sm:hidden ${small ? "max-w-0 opacity-0 group-hover:max-w-[14rem] group-hover:opacity-100" : "max-w-[14rem] opacity-100"}`}>
           <span className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold leading-tight">
             {assistant.name} <span className="kbd max-sm:hidden">/</span>
           </span>

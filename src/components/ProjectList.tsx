@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Project, ProjectCategory } from "@/data/profile";
@@ -17,7 +17,7 @@ export const categoryTone: Record<ProjectCategory, { text: string; frame: string
 /** Preview used when a project has no screenshot: its name and stack on a tinted card. */
 function Placeholder({ p }: { p: Project }) {
   return (
-    <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#121722] to-[#1d2640] p-5 text-white">
+    <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#2b3540] to-[#3f6c8b] p-5 text-white">
       <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-white/60">{p.kind}</span>
       <div>
         <p className="font-display text-2xl font-bold leading-tight">{p.name}</p>
@@ -27,45 +27,50 @@ function Placeholder({ p }: { p: Project }) {
   );
 }
 
-/**
- * Big editorial list of projects: label (kind · year), large name, one line, round arrow.
- * Hovering a row shows a still preview of the project inside the row, just left of the arrow.
- */
+/** Project cards: screenshot on top, then kind, name, one line and the main tools. */
 export default function ProjectList({ list }: { list: Project[] }) {
   return (
-    <ol className="border-t border-line">
+    <ol className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
       {list.map((p) => (
-        <li key={p.slug} className="relative border-b border-line">
+        <li key={p.slug}>
           <Link
             href={`/projects/${p.slug}`}
             onPointerEnter={() => sfx("tick")}
             data-cursor-label="View"
-            className="group flex items-center gap-6 py-7 md:py-9"
+            className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface/60 shadow-[0_18px_40px_-30px_var(--shadow)] transition duration-300 hover:-translate-y-1.5 hover:border-iris/50 hover:shadow-[0_30px_50px_-28px_var(--shadow)]"
           >
-            <span className="min-w-0 flex-1 lg:pr-[19rem]">
-              <span className={`block font-mono text-[0.68rem] font-semibold uppercase tracking-[0.22em] ${categoryTone[p.category].text}`}>
+            <span className="relative m-2 block aspect-[16/10] overflow-hidden rounded-2xl bg-raise">
+              {p.image ? (
+                <>
+                  {/* soft copy fills the frame; the real screenshot sits on top, whole and uncropped */}
+                  <Image src={p.image} alt="" aria-hidden fill sizes="10rem" className="scale-110 object-cover opacity-60 blur-xl" />
+                  <Image src={p.image} alt={`${p.name} screenshot`} fill sizes="(min-width: 1280px) 28rem, (min-width: 640px) 50vw, 100vw" className="object-contain" />
+                </>
+              ) : (
+                <Placeholder p={p} />
+              )}
+              {p.live && (
+                <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-[#2b3540]/90 px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-widest text-white">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#7ee0a8]" /> Live
+                </span>
+              )}
+            </span>
+            <span className="flex flex-1 flex-col px-5 pb-5 pt-3">
+              <span className={`font-mono text-[0.65rem] font-semibold uppercase tracking-[0.18em] ${categoryTone[p.category].text}`}>
                 {p.kind.split(" · ")[0]} · {p.year}
               </span>
-              <span className="mt-2 block font-display text-[clamp(2.2rem,5.4vw,4.4rem)] font-bold leading-[1] tracking-tight text-ink/55 transition duration-500 group-hover:translate-x-3 group-hover:text-ink">
-                {p.name}
+              <span className="mt-2 flex items-start justify-between gap-3">
+                <span className="font-display text-2xl font-bold leading-tight tracking-tight text-ink">{p.name}</span>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-2 transition duration-300 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-cta group-hover:text-cta-ink">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
               </span>
-              <span className="mt-3 block max-w-2xl text-[0.95rem] text-muted">{p.blurb}</span>
-            </span>
-
-            {/* preview: sits still in the row, next to the arrow */}
-            <span
-              aria-hidden
-              className="pointer-events-none absolute right-20 top-1/2 z-10 hidden w-64 -translate-y-1/2 translate-x-4 rounded-2xl p-2 opacity-0 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.45)] transition duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100 lg:block"
-              style={{ background: categoryTone[p.category].frame }}
-            >
-              <span className="relative block aspect-[16/10] overflow-hidden rounded-xl bg-white">
-                {p.image ? <Image src={p.image} alt="" fill sizes="16rem" className="object-cover object-top" /> : <Placeholder p={p} />}
+              <span className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{p.blurb}</span>
+              <span className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                {p.stack.slice(0, 3).map((t) => (
+                  <span key={t} className="chip">{t}</span>
+                ))}
               </span>
-            </span>
-
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line-2 transition duration-300 group-hover:border-transparent group-hover:bg-cta group-hover:text-cta-ink">
-              <ArrowUpRight className="h-4 w-4 transition duration-300 group-hover:hidden" />
-              <ArrowRight className="hidden h-4 w-4 group-hover:block" />
             </span>
           </Link>
         </li>

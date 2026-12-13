@@ -63,7 +63,7 @@ export default function Education() {
 
   // a gentle wave across the whole track, in vw units scaled to a 0..total viewBox
   const pts: string[] = [];
-  for (let i = 0; i <= total; i += 4) pts.push(`${i},${50 + Math.sin(i / 9) * 6}`);
+  for (let i = INTRO - 4; i <= total; i += 4) pts.push(`${i},${50 + Math.sin(i / 9) * 6}`);
   const vine = `M${pts.join(" L")}`;
 
   return (
@@ -80,7 +80,7 @@ export default function Education() {
         onPointerLeave={() => (drag.current = null)}
         data-cursor-label="Drag"
       >
-        <p className="eyebrow-head absolute left-5 top-24 z-10 sm:left-8">
+        <p className="eyebrow-head section-tag absolute left-5 top-24 z-10 sm:left-8">
           <span className="text-iris">{meta.index}</span> — {meta.label} — Scroll or drag →
         </p>
 
@@ -135,7 +135,7 @@ export default function Education() {
                 <div className={`absolute left-[18%] flex flex-col items-center ${up ? "bottom-[50%]" : "top-[52%] flex-col-reverse"}`}>
                   <motion.article
                     initial={false}
-                    animate={{ opacity: grown ? 1 : 0.25, y: grown ? 0 : up ? 20 : -20 }}
+                    animate={{ opacity: grown ? 1 : 0.65, y: grown ? 0 : up ? 20 : -20 }}
                     transition={{ duration: 0.6 }}
                     className="panel w-[min(20rem,78vw)] rounded-2xl p-5"
                   >
