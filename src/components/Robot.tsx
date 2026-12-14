@@ -7,7 +7,7 @@ import { profile } from "@/data/profile";
 import { sfx } from "@/lib/prefs";
 
 /*
- * The android (public/android-4.webp, background removed, full head) standing in a 4:5 box, fading out at
+ * The android (public/android-5.webp, background removed, full head) standing in a 4:5 box, fading out at
  * the bottom so it sits on the page itself. Hover or tap the helmet and it dissolves into Ayesha's own face
  * (the avatar illustration) inside a glowing ring.
  */
@@ -37,7 +37,7 @@ export default function Robot({ className = "" }: { className?: string }) {
     <div className={`relative h-full w-full ${className}`}>
       {/* the android, breathing gently, with a light sweep across the armour now and then */}
       <div className="breathe absolute inset-0 overflow-hidden" style={{ WebkitMaskImage: mask, maskImage: mask }}>
-        <Image src="/android-4.webp" alt={`${profile.name} as an android`} fill priority sizes="(min-width: 1024px) 26rem, 80vw" className="object-contain object-bottom" />
+        <Image src="/android-5.webp" alt={`${profile.name} as an android`} fill priority sizes="(min-width: 1024px) 26rem, 80vw" className="object-contain object-bottom" />
         <span aria-hidden className="sweep absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent mix-blend-overlay" />
       </div>
 
