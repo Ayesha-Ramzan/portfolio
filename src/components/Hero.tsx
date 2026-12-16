@@ -145,7 +145,7 @@ export default function Hero() {
 
         {/* the android, with her face behind the helmet */}
         <div className="relative order-1 mx-auto w-full max-w-[24rem] lg:order-2 lg:max-w-[33rem]">
-          <motion.div style={{ x: glowX }} className="absolute inset-x-[-12%] bottom-[8%] top-[4%] rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.95),rgb(216_195_165/0.28)_55%,transparent)] blur-2xl" />
+          <motion.div style={{ x: glowX }} className="absolute inset-x-[-12%] bottom-[8%] top-[4%] rounded-full bg-[radial-gradient(closest-side,var(--hero-glow),transparent)] blur-2xl" />
           <motion.div
             id="robot-home"
             initial={{ opacity: 0, y: 40 }}

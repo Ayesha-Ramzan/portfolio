@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { certificates, profile } from "@/data/profile";
 import { sfx } from "@/lib/prefs";
 
@@ -14,17 +14,38 @@ export default function CertificateGallery() {
   const [open, setOpen] = useState<number | null>(null);
   const list = certificates.filter((c) => filter === "All" || c.platform === filter);
   const cur = open === null ? null : list[open];
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const isOpen = Boolean(cur);
 
   useEffect(() => {
-    if (open === null) return;
+    if (!isOpen) return;
+    const trigger = document.activeElement;
+    closeRef.current?.focus();
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(null);
       if (e.key === "ArrowRight") setOpen((n) => (n === null ? n : (n + 1) % list.length));
       if (e.key === "ArrowLeft") setOpen((n) => (n === null ? n : (n - 1 + list.length) % list.length));
+      if (e.key === "Tab") {
+        const controls = dialogRef.current?.querySelectorAll<HTMLElement>("button:not(:disabled), a[href]");
+        if (!controls?.length) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
-  }, [open, list.length]);
+    return () => {
+      window.removeEventListener("keydown", key);
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
+    };
+  }, [isOpen, list.length]);
 
   return (
     <div className="mx-auto max-w-[90rem] px-5 pb-24 sm:px-8">
@@ -81,6 +102,7 @@ export default function CertificateGallery() {
       <AnimatePresence>
         {cur && open !== null && (
           <motion.div
+            ref={dialogRef}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -91,7 +113,6 @@ export default function CertificateGallery() {
             aria-label={cur.title}
           >
             <motion.div
-              key={cur.title}
               initial={{ scale: 0.92, y: 20, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
@@ -105,7 +126,7 @@ export default function CertificateGallery() {
               <div className="flex flex-col">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-azure">{cur.kind}</span>
-                  <button onClick={() => setOpen(null)} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-full border border-line-2 transition hover:border-iris">
+                  <button ref={closeRef} onClick={() => setOpen(null)} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-full border border-line-2 transition hover:border-iris">
                     <X className="h-4 w-4" />
                   </button>
                 </div>

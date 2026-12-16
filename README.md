@@ -16,6 +16,12 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Contact form email
+
+Set `RESEND_API_KEY` to a Resend sending key and `CONTACT_FROM_EMAIL` to an address on a [verified Resend domain](https://resend.com/domains). Use `.env.local` for local development and the Vercel project's Production environment variables for the live site. Redeploy after updating the Vercel variables.
+
+The form sends to the email in `src/data/profile.ts`. Replies go to the visitor's email address. For local testing, `onboarding@resend.dev` can send only to the email address associated with the Resend account.
+
 ## Structure
 
 - `src/data/profile.ts`: all content (profile, experience, projects, skills, certificates, services, FAQs, assistant settings). Edit this file to update the site.
@@ -39,6 +45,6 @@ npm run lint
 npm test
 ```
 
-`npm run test:unit` runs the portfolio and chat logic tests, including Gemini SDK calls backed by fixture responses. `npm run test:e2e` builds the app and starts its own server on `127.0.0.1:3210` for HTTP integration and Chromium browser tests. It disables the live Gemini key and uses fresh browser contexts. The contact test captures the email draft URL in Chromium without sending an email.
+`npm run test:unit` runs the portfolio, chat and contact API tests with fixture responses for email and Gemini calls. `npm run test:e2e` builds the app and starts its own server on `127.0.0.1:3210` for HTTP integration and Chromium browser tests. It disables the live Gemini key and uses fresh browser contexts. The contact browser test mocks the contact API.
 
 The portfolio reads its content from TypeScript and keeps theme preferences in the browser. There is no database, account system, or authenticated CRUD API to seed or exercise.

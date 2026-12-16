@@ -14,7 +14,6 @@ export const profileGroups: LinkGroup[] = [
       { brand: "github", label: "GitHub", url: profile.socials.github },
       { brand: "huggingface", label: "Hugging Face", url: "" },
       { brand: "kaggle", label: "Kaggle", url: profile.socials.kaggle },
-      { brand: "credly", label: "Credly", url: profile.socials.credly },
       { brand: "peerlist", label: "Peerlist", url: profile.socials.peerlist },
     ],
   },

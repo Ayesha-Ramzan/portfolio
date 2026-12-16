@@ -6,15 +6,13 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { live, profileGroups } from "@/data/links";
 import { profile } from "@/data/profile";
+import { contactBudgets, contactLimits, contactReasons, defaultContactBudget } from "@/lib/contact";
 import { pages } from "@/lib/pages";
 import { sections } from "@/lib/sections";
 import { GithubIcon, InstagramIcon, LinkedinIcon, XIcon } from "./BrandIcons";
 import BrandMark from "./BrandMark";
 import { Logo } from "./Nav";
 import { Reveal, SectionHead } from "./ui";
-
-const reasons = ["AI agent / chatbot", "WhatsApp automation", "Voice assistant", "Web app", "Landing page", "Python backend / API", "Something else"];
-const budgets = ["< $500", "$500 – $1.5k", "$1.5k – $4k", "$4k+", "Not sure yet"];
 
 export const socialsList = [
   { href: profile.socials.github, label: "GitHub", Icon: GithubIcon },
@@ -56,8 +54,11 @@ const field = "w-full rounded-xl border border-line bg-bg px-4 pb-2.5 pt-6 text-
 
 export default function Contact() {
   const [copyStatus, setCopyStatus] = useState<"copied" | "failed" | null>(null);
-  const [budget, setBudget] = useState(budgets[4]);
+  const [budget, setBudget] = useState(defaultContactBudget);
   const [formError, setFormError] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const submission = useRef<{ body: string; id: string } | null>(null);
 
   useEffect(() => {
     if (copyStatus !== "copied") return;
@@ -74,20 +75,55 @@ export default function Contact() {
     }
   }
 
-  function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    if (sending) return;
+    const form = e.currentTarget;
+    const f = new FormData(form);
     const name = String(f.get("name") ?? "").trim();
     const message = String(f.get("message") ?? "").trim();
+    setSent(false);
     if (!name || !message) {
       setFormError("Enter your name and a message.");
       return;
     }
     setFormError("");
-    const reason = String(f.get("reason") || "General inquiry");
-    const body = [`Name: ${name}`, `Email: ${f.get("email")}`, `Reason: ${reason}`, `Budget: ${budget}`, "", message].join("\n");
-    const subject = String(f.get("subject") ?? "").trim() || `New project: ${reason}`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSending(true);
+    try {
+      const body = JSON.stringify({
+        name,
+        email: f.get("email"),
+        reason: f.get("reason") ?? "",
+        budget,
+        subject: f.get("subject"),
+        message,
+      });
+      if (submission.current?.body !== body) {
+        submission.current = { body, id: crypto.randomUUID() };
+      }
+
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": submission.current.id,
+        },
+        body,
+      });
+      if (response.status !== 204) {
+        const result = await response.json();
+        setFormError(result.error || "Could not send your message. Please try again.");
+        return;
+      }
+      form.reset();
+      setBudget(defaultContactBudget);
+      submission.current = null;
+      setSent(true);
+    } catch {
+      setFormError("Could not send your message. Please try again.");
+    } finally {
+      setSending(false);
+    }
   }
 
   const channels = [
@@ -156,52 +192,54 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <form onSubmit={submit} onInput={() => formError && setFormError("")} className="relative space-y-3 overflow-hidden rounded-3xl border border-line-2 bg-surface p-5 sm:p-7">
+          <form method="post" onSubmit={submit} onInput={() => { setFormError(""); setSent(false); }} aria-busy={sending} className="relative space-y-3 overflow-hidden rounded-3xl border border-line-2 bg-surface p-5 sm:p-7">
             <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-iris/10 blur-3xl" />
-            <div className="relative grid gap-3 sm:grid-cols-2">
-              <Field name="name" label="Your name" required />
-              <Field name="email" label="Email" type="email" required />
-            </div>
-            <div className="relative grid gap-3 sm:grid-cols-2">
-              <label className="relative block">
-                <span className="eyebrow absolute left-4 top-2 !text-[0.52rem]">Reason</span>
-                <select name="reason" defaultValue="" className={`${field} appearance-none`}>
-                  <option value="" disabled>
-                    Select a reason
-                  </option>
-                  {reasons.map((r) => (
-                    <option key={r}>{r}</option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-              </label>
-              <Field name="subject" label="Subject" />
-            </div>
-            <label className="relative block">
-              <span className="eyebrow absolute left-4 top-2 !text-[0.52rem]">Message *</span>
-              <textarea name="message" required rows={5} className={`${field} resize-none`} />
-            </label>
-            <fieldset className="relative">
-              <legend className="eyebrow mb-2 !text-[0.55rem]">Estimated budget</legend>
-              <div className="flex flex-wrap gap-2">
-                {budgets.map((it) => (
-                  <button
-                    type="button"
-                    key={it}
-                    aria-pressed={budget === it}
-                    onClick={() => setBudget(it)}
-                    className={`rounded-full border px-3 py-1.5 text-xs transition ${budget === it ? "pill-on" : "border-line text-muted hover:text-ink"}`}
-                  >
-                    {it}
-                  </button>
-                ))}
+            <fieldset disabled={sending} className="min-w-0 space-y-3">
+              <div className="relative grid gap-3 sm:grid-cols-2">
+                <Field name="name" label="Your name" required />
+                <Field name="email" label="Email" type="email" required />
               </div>
+              <div className="relative grid gap-3 sm:grid-cols-2">
+                <label className="relative block">
+                  <span className="eyebrow absolute left-4 top-2 !text-[0.52rem]">Reason</span>
+                  <select name="reason" defaultValue="" className={`${field} appearance-none`}>
+                    <option value="" disabled>
+                      Select a reason
+                    </option>
+                    {contactReasons.map((reason) => (
+                      <option key={reason}>{reason}</option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                </label>
+                <Field name="subject" label="Subject" />
+              </div>
+              <label className="relative block">
+                <span className="eyebrow absolute left-4 top-2 !text-[0.52rem]">Message *</span>
+                <textarea name="message" required maxLength={contactLimits.message} rows={5} className={`${field} resize-none`} />
+              </label>
+              <fieldset className="relative">
+                <legend className="eyebrow mb-2 !text-[0.55rem]">Estimated budget</legend>
+                <div className="flex flex-wrap gap-2">
+                  {contactBudgets.map((option) => (
+                    <button
+                      type="button"
+                      key={option}
+                      aria-pressed={budget === option}
+                      onClick={() => { setBudget(option); setSent(false); }}
+                      className={`rounded-full border px-3 py-1.5 text-xs transition ${budget === option ? "pill-on" : "border-line text-muted hover:text-ink"}`}
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
             </fieldset>
-            {formError && <p role="alert" className="text-sm font-medium text-ink">{formError}</p>}
-            <div className="relative flex flex-wrap items-center justify-between gap-3 pt-2">
-              <p className="text-xs text-muted">Opens your email app with everything filled in. Nothing is stored on this site.</p>
-              <button type="submit" className="btn-go group px-6 py-3">
-                Send <Send className="h-4 w-4 transition group-hover:translate-x-1" />
+            <div className="relative flex flex-wrap items-center gap-3 pt-2">
+              {formError && <p role="alert" className="text-sm font-medium text-ink">{formError}</p>}
+              {sent && <p role="status" className="text-sm font-medium text-ink">Your message was sent.</p>}
+              <button type="submit" disabled={sending} className="btn-go group ml-auto px-6 py-3 disabled:cursor-wait disabled:opacity-70">
+                {sending ? "Sending…" : "Send"} <Send className="h-4 w-4 transition group-hover:translate-x-1" />
               </button>
             </div>
           </form>
@@ -211,14 +249,14 @@ export default function Contact() {
   );
 }
 
-function Field({ name, label, type = "text", required }: { name: string; label: string; type?: string; required?: boolean }) {
+function Field({ name, label, type = "text", required }: { name: "name" | "email" | "subject"; label: string; type?: string; required?: boolean }) {
   return (
     <label className="relative block">
       <span className="eyebrow absolute left-4 top-2 !text-[0.52rem]">
         {label}
         {required && " *"}
       </span>
-      <input name={name} type={type} required={required} className={field} />
+      <input name={name} type={type} required={required} maxLength={contactLimits[name]} className={field} />
     </label>
   );
 }
@@ -231,9 +269,9 @@ function OutlineName() {
       <svg viewBox={`0 0 ${name.length * 62} 100`} className="h-auto w-full">
         <defs>
           <linearGradient id="ft-name" x1="0" x2="1">
-            <stop offset="0" stopColor="#557a93" />
-            <stop offset="0.5" stopColor="#2b3540" />
-            <stop offset="1" stopColor="#b39972" />
+            <stop offset="0" stopColor="var(--iris)" />
+            <stop offset="0.5" stopColor="var(--ink)" />
+            <stop offset="1" stopColor="var(--azure)" />
           </linearGradient>
         </defs>
         <motion.text

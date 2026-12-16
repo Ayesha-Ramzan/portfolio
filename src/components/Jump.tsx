@@ -16,30 +16,39 @@ export default function Jump() {
   const [n, setN] = useState(0);
 
   useEffect(() => {
+    let scrollTimer: number | undefined;
+    let dismissTimer: number | undefined;
     const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element)?.closest?.("a[href^='#']");
-      if (!a) return;
-      const id = a.getAttribute("href")!.slice(1);
+      if (!(a instanceof HTMLAnchorElement)) return;
+      const id = a.hash.slice(1);
       const el = id === "top" ? document.body : document.getElementById(id);
       if (!el) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       e.preventDefault();
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        el.scrollIntoView();
-        return;
-      }
       sfx("whoosh");
       setTitle(labels[id] ?? id);
       setN((k) => k + 1);
-      setTimeout(() => {
-        const top = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - 64;
-        window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
-        history.replaceState(null, "", `#${id}`);
+      window.clearTimeout(scrollTimer);
+      window.clearTimeout(dismissTimer);
+      scrollTimer = window.setTimeout(() => {
+        if (location.hash !== a.hash) history.pushState(history.state, "", a.hash);
+        el.scrollIntoView({ behavior: "instant" });
+        if (!el.hasAttribute("tabindex")) {
+          el.setAttribute("tabindex", "-1");
+          el.addEventListener("blur", () => el.removeAttribute("tabindex"), { once: true });
+        }
+        el.focus({ preventScroll: true });
       }, 520);
-      setTimeout(() => setTitle(null), 900);
+      dismissTimer = window.setTimeout(() => setTitle(null), 900);
     };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("click", onClick);
+      window.clearTimeout(scrollTimer);
+      window.clearTimeout(dismissTimer);
+    };
   }, []);
 
   return (

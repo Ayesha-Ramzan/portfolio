@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { education } from "@/data/profile";
 import { sec } from "@/lib/sections";
@@ -45,6 +46,7 @@ function Sprout({ grown, color }: { grown: boolean; color: string }) {
 /** Education as a pinned horizontal timeline: a vine grows along the track as you scroll (or drag). */
 export default function Education() {
   const meta = sec("education");
+  const Heading = usePathname() === meta.href ? "h1" : "h2";
   const wrap = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
@@ -68,14 +70,13 @@ export default function Education() {
 
   return (
     <section id="education" aria-label="Education" className="relative">
-      {/* phones: a plain vertical timeline, the sideways track has no room there */}
-      <div className="px-5 py-20 sm:hidden">
+      <div className="px-5 py-20 lg:hidden motion-reduce:!block">
         <p className="eyebrow-head section-tag">
           <span className="text-iris">{meta.index}</span> — {meta.label}
         </p>
-        <h2 className="mt-6 font-display text-5xl font-bold leading-[1.02] tracking-tight">
+        <Heading className="mt-6 font-display text-5xl font-bold leading-[1.02] tracking-tight">
           Where it <Accent>grows.</Accent>
-        </h2>
+        </Heading>
         <ol className="mt-8 space-y-4 border-l border-line-2 pl-4">
           {education.map((e) => (
             <li key={e.school} className="panel rounded-2xl p-5">
@@ -91,7 +92,7 @@ export default function Education() {
         <PageLink sid="education" className="mt-8" />
       </div>
 
-      <div className="relative hidden sm:block" style={{ height: `${100 + (total - 100) * 1.4}vh` }} ref={wrap}>
+      <div className="relative hidden lg:block motion-reduce:!hidden" style={{ height: `${100 + (total - 100) * 1.4}vh` }} ref={wrap}>
       <div
         className="sticky top-0 h-[100svh] select-none overflow-hidden border-y border-line"
         onPointerDown={(e) => (drag.current = { x: e.clientX })}
@@ -101,6 +102,7 @@ export default function Education() {
           drag.current = { x: e.clientX };
         }}
         onPointerUp={() => (drag.current = null)}
+        onPointerCancel={() => (drag.current = null)}
         onPointerLeave={() => (drag.current = null)}
         data-cursor-label="Drag"
       >
@@ -134,9 +136,9 @@ export default function Education() {
           {/* intro */}
           <div className="absolute left-0 top-0 flex h-full flex-col justify-center pl-5 sm:pl-8" style={{ width: `${INTRO}vw` }}>
             <p className="eyebrow mb-4 !text-[0.6rem]">Roots → canopy</p>
-            <h2 className="font-display text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[1.02] tracking-tight">
+            <Heading className="font-display text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[1.02] tracking-tight">
               Where it <Accent>grows.</Accent>
-            </h2>
+            </Heading>
             <p className="mt-5 max-w-sm text-muted">
               {education.length === 1 ? "One school, one trunk." : `${education.length} programmes, one trunk — both of them running at the same time.`}
             </p>

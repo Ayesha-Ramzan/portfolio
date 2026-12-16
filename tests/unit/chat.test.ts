@@ -97,3 +97,29 @@ test("chat falls back when Gemini returns no text or a failed response", async (
   assert.equal(await (await POST(chatRequest())).text(), fallbackAnswer("Hi"));
   assert.equal(provider.mock.callCount(), 2);
 });
+
+test("chat marks a partial Gemini response when the stream disconnects", async (t) => {
+  const original = process.env.GEMINI_API_KEY;
+  process.env.GEMINI_API_KEY = "qa-only-key";
+  t.after(() => {
+    if (original === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = original;
+  });
+  t.mock.method(console, "error", () => {});
+  const bytes = new Uint8Array(await sse("Partial answer").arrayBuffer());
+  let started = false;
+  t.mock.method(globalThis, "fetch", async () => new Response(new ReadableStream({
+    pull(controller) {
+      if (started) {
+        controller.error(new Error("Provider connection closed"));
+        return;
+      }
+      started = true;
+      controller.enqueue(bytes);
+    },
+  }), { headers: { "content-type": "text/event-stream" } }));
+
+  const response = await POST(chatRequest());
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /^Partial answer\n\nMy reply was interrupted/);
+});

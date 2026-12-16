@@ -189,7 +189,7 @@ function Menu({ onClose }: { onClose: () => void }) {
               </a>
             ))}
           </div>
-          <Link href="/contact" onClick={onClose} className="rounded-xl bg-solid px-5 py-2.5 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-iris">
+          <Link href="/contact" onClick={onClose} className="rounded-xl bg-solid px-5 py-2.5 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-solid-ink transition hover:bg-solid/90">
             Hire me →
           </Link>
         </div>

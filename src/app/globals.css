@@ -4,66 +4,66 @@
 
 :root,
 [data-theme="dark"] {
-  /* Nordic Calm, night: slate #2B3540 as the base, steel #557A93 and sand #D8C3A5 as accents */
-  --bg: #1d242c;
-  --surface: #2b3540;
-  --raise: #323d49;
-  --ink: #f2f4f3;
-  --muted: #a9b4bf;
-  --faint: #7d8995;
-  --line: rgb(242 244 243 / 0.09);
-  --line-2: rgb(242 244 243 / 0.17);
-  --iris: #8fb3cb; /* steel, lifted for dark */
-  --iris-soft: rgb(143 179 203 / 0.14);
-  --azure: #d8c3a5; /* sand */
-  --sand: #d8c3a5;
-  --coral: #e07a5f;
-  --mint: #8fb3cb;
-  --grad-mid: #f2f4f3;
-  --ghost: rgb(242 244 243 / 0.05);
-  --shadow: rgb(0 0 0 / 0.6);
-  --lamp-off: #36414d;
-  --name-shadow: rgb(0 0 0 / 0.35);
-  --cta: #d8c3a5;
-  --cta-ink: #2b3540;
-  --solid: #557a93;
+  --bg: #0b1324;
+  --surface: #132039;
+  --raise: #1b2c4a;
+  --ink: #eff6ff;
+  --muted: #b5c5dd;
+  --faint: #8ea4c3;
+  --line: rgb(196 218 255 / 0.14);
+  --line-2: rgb(196 218 255 / 0.25);
+  --iris: #8cbcff;
+  --iris-soft: rgb(140 188 255 / 0.15);
+  --azure: #6ce4d6;
+  --sand: #c6d9fb;
+  --coral: #ff927e;
+  --mint: #6ce4d6;
+  --grad-mid: #eff6ff;
+  --ghost: rgb(196 218 255 / 0.06);
+  --shadow: rgb(2 9 26 / 0.6);
+  --lamp-off: #243a60;
+  --name-shadow: rgb(27 72 142 / 0.75);
+  --cta: #8cbcff;
+  --cta-ink: #0b1b35;
+  --solid: #285bc1;
   --solid-ink: #ffffff;
-  --shard-a: #557a93;
-  --shard-a2: #3b5568;
-  --shard-b: #d8c3a5;
-  --shard-b2: #9c8667;
+  --shard-a: #699eff;
+  --shard-a2: #315fc0;
+  --shard-b: #6ce4d6;
+  --shard-b2: #267f87;
+  --hero-glow: rgb(90 161 255 / 0.28);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  /* Nordic Calm: white page, #F2F4F3 cards, #2B3540 text, #557A93 steel, #D8C3A5 sand */
   --bg: #ffffff;
-  --surface: #f2f4f3;
-  --raise: #e9edec;
-  --ink: #2b3540;
-  --muted: #4a5662;
-  --faint: #7b8691;
-  --line: rgb(43 53 64 / 0.13);
-  --line-2: rgb(43 53 64 / 0.2);
-  --iris: #3f6c8b;
-  --iris-soft: rgb(85 122 147 / 0.12);
-  --azure: #8a6c44; /* sand, deepened so it reads as text */
-  --sand: #d8c3a5;
-  --coral: #c8553d;
-  --mint: #557a93;
-  --grad-mid: #2b3540;
-  --ghost: rgb(43 53 64 / 0.05);
-  --shadow: rgb(43 53 64 / 0.22);
-  --lamp-off: #dde2e1;
-  --name-shadow: #d8c3a5;
-  --cta: #d8c3a5;
-  --cta-ink: #2b3540;
-  --solid: #2b3540;
+  --surface: #f1f6ff;
+  --raise: #e6efff;
+  --ink: #14294a;
+  --muted: #425875;
+  --faint: #566984;
+  --line: rgb(32 81 160 / 0.14);
+  --line-2: rgb(32 81 160 / 0.24);
+  --iris: #2458be;
+  --iris-soft: rgb(36 88 190 / 0.11);
+  --azure: #00767a;
+  --sand: #bdd7ff;
+  --coral: #bd473b;
+  --mint: #00767a;
+  --grad-mid: #14294a;
+  --ghost: rgb(32 81 160 / 0.055);
+  --shadow: rgb(39 79 149 / 0.24);
+  --lamp-off: #e1ecff;
+  --name-shadow: rgb(36 88 190 / 0.26);
+  --cta: #2458be;
+  --cta-ink: #ffffff;
+  --solid: #2458be;
   --solid-ink: #ffffff;
-  --shard-a: #557a93;
-  --shard-a2: #2b3540;
-  --shard-b: #d8c3a5;
-  --shard-b2: #a68c66;
+  --shard-a: #5f97ff;
+  --shard-a2: #295bb9;
+  --shard-b: #68d7d0;
+  --shard-b2: #288e96;
+  --hero-glow: rgb(115 176 255 / 0.32);
   color-scheme: light;
 }
 
@@ -200,13 +200,13 @@ body {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 999px;
-    background: linear-gradient(180deg, #6a8ea6, #557a93);
-    color: #ffffff;
+    background: linear-gradient(165deg, #2d64cd, #194baa);
+    color: var(--solid-ink);
     font-weight: 600;
-    box-shadow: 0 8px 30px -8px rgb(85 122 147 / 0.6);
+    box-shadow: 0 8px 30px -8px rgb(36 88 190 / 0.45);
     transition: filter 0.2s, transform 0.2s;
   }
-  .btn-go:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-go:hover { filter: brightness(1.05); transform: translateY(-1px); }
   .btn-ghost {
     display: inline-flex;
     align-items: center;
@@ -294,28 +294,14 @@ body {
   .marquee, .blink, .drift, .wave, .ping-soft, .snd-bars i, .shard-tumble, .bob, .breathe, .sweep, .pulse { animation: none !important; }
 }
 
-/* hero name: solid colour with a stepped 3D extrusion and a soft cast shadow */
 @layer components {
-  /* first name: steel with a deeper-steel edge */
   .name-green {
-    color: #557a93;
-    text-shadow: 0 1px 0 #4c6e85, 0 2px 0 #456479, 0 3px 0 #3e5a6d, 0 4px 0 #375061, 0 5px 0 #304656, 0 7px 0 var(--name-shadow), 0 12px 18px rgb(43 53 64 / 0.14);
+    color: var(--iris);
+    text-shadow: 0 2px 0 var(--name-shadow), 0 5px 12px var(--shadow);
   }
-  .name-ink {
-    color: var(--ink);
-    text-shadow: 0 2px 0 var(--name-shadow), 0 4px 0 var(--name-shadow), 0 6px 0 var(--name-shadow), 0 12px 18px rgb(43 53 64 / 0.14);
-  }
-  /* last name: slate with a sand edge */
+  .name-ink,
   .name-blue {
-    color: #2b3540;
-    text-shadow: 0 1px 0 #c9b18e, 0 2px 0 #c4ab87, 0 3px 0 #bfa580, 0 4px 0 #b99f79, 0 5px 0 #b39972, 0 7px 0 rgb(43 53 64 / 0.12), 0 12px 18px rgb(43 53 64 / 0.14);
-  }
-  [data-theme="dark"] .name-green {
-    color: #8fb3cb;
-    text-shadow: 0 1px 0 #7b9fb7, 0 2px 0 #6d91a9, 0 3px 0 #61859d, 0 4px 0 #557a93, 0 5px 0 #4b6e85, 0 7px 0 var(--name-shadow), 0 12px 18px rgb(0 0 0 / 0.3);
-  }
-  [data-theme="dark"] .name-blue {
-    color: #d8c3a5;
-    text-shadow: 0 1px 0 #c4ae8e, 0 2px 0 #b59f7f, 0 3px 0 #a89272, 0 4px 0 #9a8466, 0 5px 0 #8c775a, 0 7px 0 var(--name-shadow), 0 12px 18px rgb(0 0 0 / 0.3);
+    color: var(--ink);
+    text-shadow: 0 2px 0 var(--name-shadow), 0 5px 12px var(--shadow);
   }
 }

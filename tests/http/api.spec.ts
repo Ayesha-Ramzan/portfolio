@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { profile, projectsInOrder } from "../../src/data/profile";
 import { sections } from "../../src/lib/sections";
@@ -66,4 +67,23 @@ test("chat rate limit sends 429 and a retry interval", async ({ request }) => {
   expect(Number(rejected.headers()["retry-after"])).toBeGreaterThan(0);
   expect(await rejected.text()).toMatch(/wait/i);
   expect((await request.post("/api/chat", { headers: { "x-forwarded-for": "192.0.2.4" }, data })).status()).toBe(200);
+});
+
+test("contact rejects malformed data and reports unavailable mail configuration", async ({ request }) => {
+  const uri = "/api/contact";
+  const headers = { "content-type": "application/json", "idempotency-key": randomUUID() };
+  const data = {
+    name: "Contact QA",
+    email: "qa@example.test",
+    reason: "",
+    budget: "Not sure yet",
+    subject: "",
+    message: "Hello",
+  };
+  expect((await request.get(uri)).status()).toBe(405);
+  expect((await request.post(uri, { headers, data: "{" })).status()).toBe(400);
+  expect((await request.post(uri, { headers, data: { ...data, message: "a".repeat(40_000) } })).status()).toBe(413);
+  const missing = await request.post(uri, { headers, data });
+  expect(missing.status()).toBe(503);
+  expect(await missing.json()).toHaveProperty("error", expect.stringContaining("temporarily unavailable"));
 });

@@ -3,6 +3,7 @@ import { createChatRateLimiter, readChatRequest } from "@/lib/chat";
 import { buildSystemPrompt, fallbackAnswer } from "@/lib/knowledge";
 
 const retryAfter = createChatRateLimiter();
+const providerTimeoutMs = 25_000;
 
 function chatResponse(body: BodyInit, status = 200, headers?: Record<string, string>) {
   return new Response(body, {
@@ -41,7 +42,7 @@ export async function POST(req: Request) {
       generation_config: { temperature: 0.5, max_output_tokens: 500 },
       store: false,
       stream: true,
-    }, { signal: req.signal });
+    }, { signal: AbortSignal.any([req.signal, AbortSignal.timeout(providerTimeoutMs)]) });
 
     const encoder = new TextEncoder();
     async function* reply() {
@@ -56,7 +57,8 @@ export async function POST(req: Request) {
         }
       } catch (err) {
         if (req.signal.aborted) return;
-        console.error("[chat] stream error", err);
+        console.error("[chat] stream failed", err instanceof Error ? err.name : "UnknownError");
+        if (sent) yield "\n\nMy reply was interrupted. Please try again.";
       }
       if (!sent) yield fallbackAnswer(last.text);
     }
@@ -74,7 +76,7 @@ export async function POST(req: Request) {
     });
     return chatResponse(body);
   } catch (err) {
-    if (!req.signal.aborted) console.error("[chat] gemini error", err);
+    if (!req.signal.aborted) console.error("[chat] Gemini request failed", err instanceof Error ? err.name : "UnknownError");
     return chatResponse(fallbackAnswer(last.text));
   }
 }

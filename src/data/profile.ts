@@ -34,7 +34,6 @@ export const profile = {
     leetcode: "https://leetcode.com/u/ayshramzan/",
     hackerrank: "https://www.hackerrank.com/profile/ayshramzan",
     kaggle: "https://www.kaggle.com/ayeshramzan",
-    credly: "https://www.credly.com/users/ayshramzan",
     aboutme: "https://about.me/ayesharamzan",
     linktree: "https://linktr.ee/ayshramzan",
   },
@@ -258,7 +257,7 @@ export const projects: Project[] = [
       "A friendly AI coding assistant for beginner Python and web students, with a Flask backend and a clean chat UI.",
     stack: ["Flask", "LLM", "JavaScript"],
     image: "/projects/axon.webp",
-    live: "https://axon-by-jarvis-bot.vercel.app",
+    live: "https://axon-bot-ai.vercel.app",
     code: gh("Axon.Bot"),
   },
   {

@@ -65,6 +65,8 @@ export function SectionHead({
   aside?: ReactNode;
 }) {
   const meta = sid ? sec(sid) : null;
+  const path = usePathname();
+  const Heading = meta?.href === path ? "h1" : "h2";
   const index = indexProp ?? meta?.index ?? "";
   const label = labelProp ?? meta?.label ?? "";
   return (
@@ -73,9 +75,9 @@ export function SectionHead({
         <p className="eyebrow-head section-tag mb-5">
           <span className="text-iris">{index}</span> — {label}
         </p>
-        <h2 className="font-display text-[clamp(2.6rem,6.5vw,5rem)] font-bold leading-[1.02] tracking-tight">
+        <Heading className="font-display text-[clamp(2.6rem,6.5vw,5rem)] font-bold leading-[1.02] tracking-tight">
           {title} {accent && <Accent>{accent}</Accent>}
-        </h2>
+        </Heading>
         {deck && <p className="mt-6 max-w-xl text-muted">{deck}</p>}
         {sid && <PageLink sid={sid} className="mt-7" />}
       </div>

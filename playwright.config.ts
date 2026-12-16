@@ -16,6 +16,6 @@ export default defineConfig({
     url: baseURL,
     timeout: 180_000,
     stdout: "pipe",
-    env: { GEMINI_API_KEY: "", NEXT_TELEMETRY_DISABLED: "1" },
+    env: { GEMINI_API_KEY: "", RESEND_API_KEY: "", CONTACT_FROM_EMAIL: "", NEXT_TELEMETRY_DISABLED: "1" },
   },
 });

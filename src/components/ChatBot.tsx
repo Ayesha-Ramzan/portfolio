@@ -26,6 +26,7 @@ export default function ChatBot() {
   const [busy, setBusy] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
 
   function openChat() {
     sfx("click");
@@ -71,8 +72,18 @@ export default function ChatBot() {
   }, [messages]);
 
   useEffect(() => {
-    const focus = open ? setTimeout(() => inputRef.current?.focus(), 250) : undefined;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    if (!open) return;
+    const trigger = document.activeElement;
+    const focus = window.setTimeout(() => inputRef.current?.focus(), 250);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      if (trigger instanceof HTMLElement && trigger !== document.body && trigger.isConnected) {
+        trigger.focus({ preventScroll: true });
+      } else {
+        launcherRef.current?.focus({ preventScroll: true });
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       clearTimeout(focus);
@@ -92,6 +103,7 @@ export default function ChatBot() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: history.slice(1).slice(-MAX_CHAT_MESSAGES) }),
+        signal: AbortSignal.timeout(35_000),
       });
       if (res.status === 429) {
         setMessages([...history, { role: "assistant", text: await res.text() || "Please wait a minute and try again." }]);
@@ -126,6 +138,9 @@ export default function ChatBot() {
   return (
     <>
       <motion.button
+        ref={launcherRef}
+        aria-expanded={open}
+        aria-controls={open ? "aira-chat" : undefined}
         aria-label={open ? "Close chat" : `Ask ${assistant.name}`}
         onClick={() => (open ? setOpen(false) : openChat())}
         initial={{ opacity: 0, y: 30 }}
@@ -165,6 +180,7 @@ export default function ChatBot() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="aira-chat"
             role="dialog"
             aria-label={`Chat with ${assistant.name}`}
             initial={{ opacity: 0, y: 24, scale: 0.97 }}
@@ -190,7 +206,7 @@ export default function ChatBot() {
                   <div key={i} className={`flex gap-2 ${m.role === "user" ? "justify-end" : ""}`}>
                     {m.role === "assistant" && <AiraAvatar size={26} className="mt-0.5 shrink-0" />}
                     <p
-                      className={`max-w-[82%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                      className={`max-w-[82%] whitespace-pre-wrap [overflow-wrap:anywhere] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                         m.role === "user" ? "rounded-br-md bg-iris text-bg" : "rounded-tl-md bg-raise"
                       }`}
                     >
@@ -246,7 +262,7 @@ export default function ChatBot() {
                 }}
                 placeholder={`Ask ${assistant.name} about Ayesha…`}
                 aria-label="Your message"
-                className="max-h-28 flex-1 resize-none rounded-xl border border-line bg-bg px-3 py-2.5 text-sm outline-none focus:border-iris"
+                className="max-h-28 min-w-0 flex-1 resize-none rounded-xl border border-line bg-bg px-3 py-2.5 text-sm outline-none focus:border-iris"
               />
               <button
                 type="submit"

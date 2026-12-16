@@ -26,7 +26,7 @@ export default function PrivacyPage() {
         <section>
           <h2>The contact form</h2>
           <p>
-            The form does not send anything to a server. Pressing send opens your own email app with the message filled in; it only reaches {profile.firstName} if you send that email. Emails are read personally and used only to reply.
+            When you submit the form, the site sends your name, email address and message details to Resend for delivery to {profile.firstName}&apos;s inbox. {profile.firstName} reads these emails personally and uses them to reply.
           </p>
         </section>
         <section>

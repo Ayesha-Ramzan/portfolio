@@ -47,15 +47,38 @@ test("certificate filters and keyboard navigation stay within the selected platf
   await page.getByRole("tab", { name: /^Innovista/ }).click();
   const cards = page.getByRole("main").getByRole("listitem");
   await expect(cards).toHaveCount(visibleCerts.length);
-  await page.getByRole("button", { name: new RegExp(visibleCerts[0].title) }).click();
+  const firstCertificate = page.getByRole("button", { name: new RegExp(visibleCerts[0].title) });
+  await firstCertificate.click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toHaveAccessibleName(visibleCerts[0].title);
+  await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(dialog.locator(":focus")).toHaveCount(1);
+  await page.keyboard.press("Tab");
+  await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeFocused();
   await page.keyboard.press("ArrowLeft");
   await expect(dialog).toHaveAccessibleName(visibleCerts.at(-1)!.title);
   await page.keyboard.press("ArrowRight");
   await expect(dialog).toHaveAccessibleName(visibleCerts[0].title);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+  await expect(firstCertificate).toBeFocused();
+});
+
+test("standalone pages expose one visible main heading", async ({ page }) => {
+  for (const path of ["/education", "/experience", "/skills", "/services", "/contact"]) {
+    await page.goto(path);
+    await expect(page.getByRole("main").getByRole("heading", { level: 1 }), path).toHaveCount(1);
+  }
+});
+
+test("reduced-motion home section link preserves the URL fragment and browser history", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("intro-seen", "1"));
+  await page.goto("/");
+  await page.getByRole("link", { name: /Scroll to explore/ }).click();
+  await expect(page).toHaveURL("/#about");
+  await page.goBack();
+  await expect(page).toHaveURL("/");
 });
 
 test("mobile visitors can reveal the face and open the navigation menu", async ({ browser }) => {
@@ -79,7 +102,18 @@ test("mobile visitors can reveal the face and open the navigation menu", async (
   }
 });
 
-test("contact validates inputs and passes the complete draft to the email client", async ({ page, context }) => {
+test("contact validates inputs, keeps the draft on failure and sends from the page", async ({ page }) => {
+  const requests: { body: unknown; id: string | undefined }[] = [];
+  await page.route("**/api/contact", async (route) => {
+    const request = route.request();
+    expect(request.method()).toBe("POST");
+    requests.push({ body: request.postDataJSON(), id: request.headers()["idempotency-key"] });
+    if (requests.length === 1) {
+      await route.fulfill({ status: 502, json: { error: "Could not send your message. Please try again." } });
+    } else {
+      await route.fulfill({ status: 204 });
+    }
+  });
   await page.goto("/contact");
   const name = page.getByRole("textbox", { name: /Your name/ });
   const email = page.getByRole("textbox", { name: /Email/ });
@@ -100,20 +134,28 @@ test("contact validates inputs and passes the complete draft to the email client
   await page.getByRole("button", { name: "$4k+" }).click();
   await expect(page.getByRole("button", { name: "$4k+" })).toHaveAttribute("aria-pressed", "true");
 
-  const session = await context.newCDPSession(page);
-  await session.send("Page.enable");
-  const draft = new Promise<string>((resolve) => {
-    session.on("Page.frameRequestedNavigation", ({ url }) => {
-      if (url.startsWith("mailto:")) resolve(url);
-    });
-  });
+  expect(requests).toHaveLength(0);
   await submit.click();
-  const url = new URL(await draft);
-  expect(url.pathname).toBe(profile.email);
-  expect(url.searchParams.get("subject")).toBe("New project: Web app");
-  expect(url.searchParams.get("body")).toBe(
-    "Name: QA & Co\nEmail: qa@example.test\nReason: Web app\nBudget: $4k+\n\nHi! Can we discuss A&B?",
-  );
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("Could not send your message");
+  await expect(message).toHaveValue("Hi! Can we discuss A&B?");
+  await expect(page.getByRole("button", { name: "$4k+" })).toHaveAttribute("aria-pressed", "true");
+  await submit.click();
+  await expect(page.getByText("Your message was sent.")).toBeVisible();
+  await expect(page).toHaveURL("/contact");
+  await expect(name).toHaveValue("");
+  await expect(message).toHaveValue("");
+  await expect(page.getByRole("button", { name: "Not sure yet" })).toHaveAttribute("aria-pressed", "true");
+  expect(requests).toHaveLength(2);
+  expect(requests[0].id).toBeTruthy();
+  expect(requests[1]).toEqual(requests[0]);
+  expect(requests[0].body).toEqual({
+    name: "QA & Co",
+    email: "qa@example.test",
+    reason: "Web app",
+    budget: "$4k+",
+    subject: "",
+    message: "Hi! Can we discuss A&B?",
+  });
 });
 
 test("clipboard errors are visible and do not raise an unhandled rejection", async ({ page }) => {
@@ -155,10 +197,13 @@ test("service FAQ expands one answer and opens chat from its call to action", as
 test("chat opens by keyboard and sends a real offline reply", async ({ page }) => {
   await page.goto("/about");
   const dialog = page.getByRole("dialog", { name: "Chat with Aira" });
-  await page.getByRole("button", { name: "Ask Aira" }).click();
+  const launcher = page.getByRole("button", { name: "Ask Aira" });
+  await launcher.click();
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("textbox", { name: "Your message" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+  await expect(launcher).toBeFocused();
   await page.keyboard.press("/");
   await expect(dialog.getByText(assistant.greeting)).toBeVisible();
   const message = dialog.getByRole("textbox", { name: "Your message" });
