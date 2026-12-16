@@ -23,9 +23,9 @@
   --shadow: rgb(2 9 26 / 0.6);
   --lamp-off: #243a60;
   --name-shadow: rgb(27 72 142 / 0.75);
-  --cta: #8cbcff;
-  --cta-ink: #0b1b35;
-  --solid: #285bc1;
+  --cta: #173a70;
+  --cta-ink: #ffffff;
+  --solid: #173a70;
   --solid-ink: #ffffff;
   --shard-a: #699eff;
   --shard-a2: #315fc0;
@@ -55,9 +55,9 @@
   --shadow: rgb(39 79 149 / 0.24);
   --lamp-off: #e1ecff;
   --name-shadow: rgb(36 88 190 / 0.26);
-  --cta: #2458be;
+  --cta: #12366b;
   --cta-ink: #ffffff;
-  --solid: #2458be;
+  --solid: #12366b;
   --solid-ink: #ffffff;
   --shard-a: #5f97ff;
   --shard-a2: #295bb9;
@@ -200,10 +200,10 @@ body {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 999px;
-    background: linear-gradient(165deg, #2d64cd, #194baa);
+    background: linear-gradient(165deg, #1b467f, #102f5e);
     color: var(--solid-ink);
     font-weight: 600;
-    box-shadow: 0 8px 30px -8px rgb(36 88 190 / 0.45);
+    box-shadow: 0 8px 30px -8px rgb(18 54 107 / 0.38);
     transition: filter 0.2s, transform 0.2s;
   }
   .btn-go:hover { filter: brightness(1.05); transform: translateY(-1px); }
