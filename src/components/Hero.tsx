@@ -48,7 +48,7 @@ function Pitch() {
       </h2>
       <p className="mt-5 text-lg leading-relaxed text-muted">{profile.intro}</p>
       <div className="mt-8 flex flex-col items-start gap-3">
-        <a
+        <Link
           href="/contact"
           data-cursor-label="Let's talk"
           className="group inline-flex items-center gap-4 rounded-full bg-cta py-2 pl-6 pr-2 font-semibold text-cta-ink shadow-[0_12px_30px_-14px_rgb(43_53_64/0.45)] transition hover:-translate-y-0.5"
@@ -57,7 +57,7 @@ function Pitch() {
           <span className="grid h-10 w-10 place-items-center rounded-full bg-cta-ink text-cta transition group-hover:rotate-45">
             <ArrowUpRight className="h-4 w-4" />
           </span>
-        </a>
+        </Link>
         <Link
           href="/projects"
           className="group inline-flex items-center gap-4 rounded-full border border-line-2 bg-surface/60 py-2 pl-6 pr-2 font-semibold backdrop-blur transition hover:-translate-y-0.5 hover:border-iris"

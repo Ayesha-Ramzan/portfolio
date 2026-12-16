@@ -103,15 +103,33 @@ export default function Loader() {
   }, []);
 
   useEffect(() => {
-    if (phase === "exit") document.documentElement.style.overflow = "";
+    if (phase !== "exit") return;
+    document.documentElement.style.overflow = "";
+    // never let the cover trap clicks if the panel animation doesn't report back (background tab, back/forward restore)
+    const t = setTimeout(() => setPhase("done"), 1500);
+    return () => clearTimeout(t);
   }, [phase]);
+
+  // restoring the page from the back/forward cache must not leave the intro on top
+  useEffect(() => {
+    const show = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      document.documentElement.style.overflow = "";
+      setPhase("done");
+    };
+    window.addEventListener("pageshow", show);
+    return () => {
+      window.removeEventListener("pageshow", show);
+      document.documentElement.style.overflow = "";
+    };
+  }, []);
 
   if (phase === "done") return null;
   const lamps = phase === "out" || phase === "exit" ? 0 : Math.min(5, Math.floor(pct / 19));
   const [first, ...rest] = profile.name.toUpperCase().split(" ");
 
   return (
-    <div className="fixed inset-0 z-[100] select-none" aria-label="Loading" role="status">
+    <div className={`fixed inset-0 z-[100] select-none ${phase === "exit" ? "pointer-events-none" : ""}`} aria-label="Loading" role="status">
       {/* staircase panels: the page shows through as each one lifts */}
       <div className="absolute inset-0 flex">
         {Array.from({ length: COLS }, (_, k) => (
