@@ -67,7 +67,6 @@ export const marketplaces: ProfileLink[] = [
   { brand: "fiverr", label: "Fiverr", note: "Packaged gigs", url: "" },
   { brand: "upwork", label: "Upwork", note: "Hourly & fixed", url: "https://www.upwork.com/freelancers/~01fa87ae84633a9912" },
   { brand: "freelancer", label: "Freelancer", note: "Projects & contests", url: "https://www.freelancer.com/u/ayshramzan" },
-  { brand: "toptal", label: "Toptal", note: "Vetted talent", url: "" },
   { brand: "producthunt", label: "Product Hunt", note: "Launched products", url: "https://www.producthunt.com/@ayesha_ramzan" },
   { brand: "contra", label: "Contra", note: "Commission-free projects", url: "https://contra.com/ayesha_ramzan_jxile0cq" },
   { brand: "wellfound", label: "Wellfound", note: "Startup roles", url: "https://wellfound.com/u/ayesha-ramzan-6" },
