@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, CalendarDays, Check, ChevronDown, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { live, profileGroups } from "@/data/links";
+import { live, marketplaces, profileGroups } from "@/data/links";
 import { profile } from "@/data/profile";
 import { contactBudgets, contactLimits, contactReasons, defaultContactBudget } from "@/lib/contact";
 import { pages } from "@/lib/pages";
@@ -299,7 +299,7 @@ function OutlineName() {
 }
 
 export function Footer() {
-  const groups = profileGroups.map((g) => ({ ...g, links: live(g.links) })).filter((g) => g.links.length);
+  const groups = [{ title: "Hire me", note: "Freelance marketplaces and job profiles.", links: marketplaces }, ...profileGroups].map((g) => ({ ...g, links: live(g.links) })).filter((g) => g.links.length);
   const linkCount = groups.reduce((n, g) => n + g.links.length, 0);
   const col = "eyebrow-head !text-[0.6rem] !text-muted";
   return (
